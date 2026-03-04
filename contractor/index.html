@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summit Home Services | Licensed Contractor & Home Improvement</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#1b2a4a;--navy-dark:#0f1b33;--navy-light:#2d4a7a;
+  --blue:#3b82f6;--blue-light:#60a5fa;--blue-dark:#2563eb;
+  --orange:#f59e0b;--orange-light:#fbbf24;
+  --white:#ffffff;--light:#f8fafc;--lighter:#f1f5f9;
+  --text:#1e293b;--text-muted:#64748b;--text-light:#94a3b8;
+  --success:#10b981;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--text);overflow-x:hidden;background:var(--white)}
+
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section-title{font-size:clamp(1.8rem,4vw,2.4rem);color:var(--navy);text-align:center;margin-bottom:8px;font-weight:700}
+.section-subtitle{text-align:center;color:var(--text-muted);margin-bottom:48px;font-size:1rem;max-width:560px;margin-left:auto;margin-right:auto;line-height:1.6}
+.accent-line{width:50px;height:4px;background:linear-gradient(90deg,var(--blue),var(--orange));margin:16px auto 20px;border-radius:2px}
+section{padding:80px 0}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy-dark);padding:0;transition:all .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.15)}
+.nav-top{background:var(--navy);padding:6px 0;font-size:.75rem;color:var(--text-light);border-bottom:1px solid rgba(255,255,255,.05)}
+.nav-top .container{display:flex;justify-content:space-between}
+.nav-top a{color:var(--orange);text-decoration:none;font-weight:600}
+.nav-main .container{display:flex;justify-content:space-between;align-items:center;padding-top:12px;padding-bottom:12px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo-mark{width:40px;height:40px;background:linear-gradient(135deg,var(--blue),var(--blue-dark));border-radius:8px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.logo-mark::before{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:20px solid rgba(255,255,255,.9)}
+.logo-mark::after{content:'';position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:6px;height:10px;background:rgba(255,255,255,.9);border-radius:1px}
+.logo-text{font-size:1.15rem;color:white;font-weight:700}
+.logo-text span{display:block;font-size:.65rem;color:var(--blue-light);font-weight:400;letter-spacing:2px;text-transform:uppercase}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .3s}
+.nav-links a:hover{color:white}
+.nav-cta{background:var(--orange)!important;color:var(--navy-dark)!important;padding:10px 24px;border-radius:6px;font-weight:700!important;transition:background .3s!important}
+.nav-cta:hover{background:var(--orange-light)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:22px;height:2px;background:white;transition:all .3s}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--navy-dark)}
+.hero::before{content:'';position:absolute;inset:0;background:
+  linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 60%,var(--navy-light) 100%);z-index:0}
+.hero-pattern{position:absolute;inset:0;z-index:1;background:
+  repeating-linear-gradient(90deg,transparent,transparent 60px,rgba(59,130,246,.03) 60px,rgba(59,130,246,.03) 61px),
+  repeating-linear-gradient(0deg,transparent,transparent 60px,rgba(59,130,246,.03) 60px,rgba(59,130,246,.03) 61px);
+}
+.hero-accent{position:absolute;right:-10%;top:10%;width:600px;height:600px;background:radial-gradient(circle,rgba(59,130,246,.08) 0%,transparent 60%);z-index:1}
+.hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero-content{padding:0}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.2);padding:6px 16px;border-radius:20px;font-size:.75rem;color:var(--blue-light);font-weight:600;margin-bottom:20px;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--success);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(2.2rem,5vw,3.2rem);color:white;margin-bottom:16px;line-height:1.15;font-weight:800;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero-desc{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:28px;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;font-size:.9rem;font-weight:600;text-decoration:none;border-radius:8px;transition:all .3s;border:none;cursor:pointer;font-family:inherit}
+.btn-orange{background:var(--orange);color:var(--navy-dark)}
+.btn-orange:hover{background:var(--orange-light);transform:translateY(-2px);box-shadow:0 4px 16px rgba(245,158,11,.3)}
+.btn-white{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2)}
+.btn-white:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4)}
+.btn-blue{background:var(--blue);color:white}
+.btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px);box-shadow:0 4px 16px rgba(59,130,246,.3)}
+.hero-stats{display:flex;gap:32px;margin-top:32px;opacity:0;animation:fadeUp .8s 1.1s forwards}
+.hero-stat .number{font-size:1.8rem;font-weight:800;color:white}
+.hero-stat .number span{color:var(--orange)}
+.hero-stat .label{font-size:.75rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+.hero-visual{display:flex;align-items:center;justify-content:center}
+.hero-card{background:rgba(255,255,255,.05);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:32px;width:100%;max-width:380px}
+.hero-card h3{color:white;font-size:1.1rem;margin-bottom:20px;text-align:center}
+.hero-form-group{margin-bottom:14px}
+.hero-form-group input,.hero-form-group select,.hero-form-group textarea{width:100%;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:white;font-size:.9rem;font-family:inherit;outline:none;transition:border-color .3s}
+.hero-form-group input::placeholder,.hero-form-group textarea::placeholder{color:rgba(255,255,255,.3)}
+.hero-form-group input:focus,.hero-form-group select:focus,.hero-form-group textarea:focus{border-color:var(--blue)}
+.hero-form-group select{appearance:none;color:rgba(255,255,255,.5)}
+.hero-form-group select option{background:var(--navy-dark);color:white}
+.hero-form-btn{width:100%;padding:14px;background:var(--orange);color:var(--navy-dark);border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .3s;font-family:inherit}
+.hero-form-btn:hover{background:var(--orange-light)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.23,1,.32,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Trust Strip */
+.trust-strip{background:var(--white);padding:32px 0;border-bottom:1px solid #e2e8f0}
+.trust-grid{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;align-items:center}
+.trust-item{display:flex;align-items:center;gap:10px}
+.trust-icon{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue-dark));display:flex;align-items:center;justify-content:center;color:white;font-size:1rem;font-weight:bold}
+.trust-item h4{font-size:.85rem;color:var(--navy);font-weight:700}
+.trust-item p{font-size:.75rem;color:var(--text-muted)}
+
+/* Services */
+.services{background:var(--light)}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.service-card{background:var(--white);border-radius:12px;padding:32px;border:1px solid #e2e8f0;transition:all .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-light));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-icon{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:1.4rem;color:white;font-weight:bold}
+.service-card:nth-child(1) .service-icon{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.service-card:nth-child(2) .service-icon{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.service-card:nth-child(3) .service-icon{background:linear-gradient(135deg,#10b981,#059669)}
+.service-card:nth-child(4) .service-icon{background:linear-gradient(135deg,#8b5cf6,#7c3aed)}
+.service-card:nth-child(5) .service-icon{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.service-card:nth-child(6) .service-icon{background:linear-gradient(135deg,#06b6d4,#0891b2)}
+.service-card h4{color:var(--navy);font-size:1.05rem;margin-bottom:8px;font-weight:700}
+.service-card p{color:var(--text-muted);font-size:.9rem;line-height:1.6}
+
+/* Before/After */
+.gallery{background:var(--white)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.gallery-item{border-radius:12px;overflow:hidden;position:relative;aspect-ratio:16/10}
+.gallery-item .before,.gallery-item .after{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.gallery-item .before{background:linear-gradient(135deg,#cbd5e1,#94a3b8);color:#475569;z-index:1}
+.gallery-item .after{background:linear-gradient(135deg,var(--blue),var(--blue-dark));color:white;z-index:2;clip-path:inset(0 0 0 50%);transition:clip-path .6s}
+.gallery-item:hover .after{clip-path:inset(0 0 0 30%)}
+.gallery-label{position:absolute;top:12px;padding:4px 12px;border-radius:4px;font-size:.7rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;z-index:3}
+.gallery-label.before-label{left:12px;background:rgba(0,0,0,.4);color:white}
+.gallery-label.after-label{right:12px;background:var(--orange);color:var(--navy-dark)}
+.gallery-item .project-type{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.5);color:white;padding:4px 10px;border-radius:4px;font-size:.75rem;z-index:3}
+
+/* Testimonials */
+.testimonials{background:var(--navy-dark);padding:80px 0}
+.testimonials .section-title{color:white}
+.testimonials .section-subtitle{color:rgba(255,255,255,.5)}
+.testimonials .accent-line{background:linear-gradient(90deg,var(--orange),var(--blue))}
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+.testimonial-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:28px;position:relative}
+.testimonial-card::before{content:'\201C';position:absolute;top:16px;right:24px;font-size:3rem;color:rgba(59,130,246,.2);font-family:Georgia,serif;line-height:1}
+.stars{color:var(--orange);font-size:.9rem;margin-bottom:12px;letter-spacing:2px}
+.testimonial-card p{color:rgba(255,255,255,.7);font-size:.9rem;line-height:1.7;margin-bottom:16px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.author-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:white}
+.testimonial-card:nth-child(1) .author-avatar{background:linear-gradient(135deg,var(--blue),#60a5fa)}
+.testimonial-card:nth-child(2) .author-avatar{background:linear-gradient(135deg,var(--orange),#fbbf24)}
+.testimonial-card:nth-child(3) .author-avatar{background:linear-gradient(135deg,var(--success),#34d399)}
+.author-info h4{color:white;font-size:.85rem}
+.author-info span{color:var(--text-light);font-size:.75rem}
+
+/* Process */
+.process{background:var(--light)}
+.process-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;text-align:center}
+.process-step{padding:24px}
+.step-number{width:56px;height:56px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:800;margin:0 auto 16px;position:relative}
+.step-number::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px dashed rgba(59,130,246,.3)}
+.process-step h4{color:var(--navy);font-size:1rem;margin-bottom:8px;font-weight:700}
+.process-step p{color:var(--text-muted);font-size:.85rem;line-height:1.6}
+
+/* Contact */
+.contact{background:var(--white)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact-form{background:var(--light);border-radius:12px;padding:36px;border:1px solid #e2e8f0}
+.contact-form h3{color:var(--navy);font-size:1.3rem;margin-bottom:20px;font-weight:700}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 14px;border:1px solid #e2e8f0;border-radius:8px;font-size:.9rem;font-family:inherit;outline:none;transition:border-color .3s;background:white}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-submit{width:100%;padding:14px;background:var(--blue);color:white;border:none;border-radius:8px;font-size:.95rem;font-weight:700;cursor:pointer;transition:background .3s;font-family:inherit}
+.form-submit:hover{background:var(--blue-dark)}
+.contact-info-side h3{color:var(--navy);font-size:1.3rem;margin-bottom:20px;font-weight:700}
+.ci-item{display:flex;gap:14px;margin-bottom:24px}
+.ci-icon{width:44px;height:44px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:bold;flex-shrink:0;font-size:.9rem;border:1px solid #e2e8f0}
+.ci-text h4{color:var(--text);font-size:.9rem;margin-bottom:2px;font-weight:600}
+.ci-text p{color:var(--text-muted);font-size:.85rem;line-height:1.5}
+.service-area{margin-top:32px;padding:24px;background:var(--light);border-radius:12px;border:1px solid #e2e8f0}
+.service-area h4{color:var(--navy);font-size:.95rem;margin-bottom:12px;font-weight:700}
+.area-tags{display:flex;flex-wrap:wrap;gap:8px}
+.area-tag{padding:6px 14px;background:white;border:1px solid #e2e8f0;border-radius:20px;font-size:.75rem;color:var(--text-muted);font-weight:500}
+
+/* CTA */
+.cta{padding:80px 0;background:linear-gradient(135deg,var(--navy-dark),var(--navy));text-align:center;position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(59,130,246,.1) 0%,transparent 60%)}
+.cta h2{font-size:clamp(1.8rem,4vw,2.4rem);color:white;font-weight:700;margin-bottom:12px;position:relative}
+.cta p{color:rgba(255,255,255,.6);font-size:1rem;margin-bottom:32px;position:relative}
+.cta .btn{position:relative;font-size:1rem;padding:16px 36px}
+.cta-phone{color:white;font-size:1.5rem;font-weight:800;margin-top:20px;position:relative}
+.cta-phone span{color:var(--orange)}
+
+/* Footer */
+footer{background:var(--navy-dark);border-top:1px solid rgba(255,255,255,.05);padding:40px 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+.footer-col h4{color:white;font-size:.85rem;margin-bottom:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.footer-col p{color:rgba(255,255,255,.4);font-size:.85rem;line-height:1.6}
+.footer-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.85rem;margin-bottom:8px;transition:color .3s}
+.footer-col a:hover{color:var(--orange)}
+.footer-bottom{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;color:rgba(255,255,255,.3);font-size:.75rem;flex-wrap:wrap;gap:12px}
+
+@media(max-width:768px){
+  .nav-top{display:none}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy-dark);flex-direction:column;padding:20px;gap:16px;text-align:center;border-top:1px solid rgba(255,255,255,.05)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .hero .container{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .hero-card{max-width:100%}
+  .hero-stats{justify-content:center}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+}
+@media(max-width:480px){
+  .hero-btns{flex-direction:column}
+  .btn{width:100%;justify-content:center;text-align:center}
+  .hero-stats{flex-direction:column;align-items:center;text-align:center}
+  .trust-grid{flex-direction:column;align-items:center;gap:20px}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-top">
+    <div class="container">
+      <span>Licensed & Insured | Serving the Kansas City Metro</span>
+      <a href="tel:8165550234">Call Now: (816) 555-0234</a>
+    </div>
+  </div>
+  <div class="nav-main">
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-mark"></div>
+        <div class="logo-text">Summit<span>Home Services</span></div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#quote" class="nav-cta">Free Quote</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-accent"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge"><span></span> Now Booking Spring Projects</div>
+      <h1>Your Home Deserves<br><em>Expert Care</em></h1>
+      <p class="hero-desc">From kitchen remodels to roof repairs, Summit Home Services delivers quality craftsmanship with transparent pricing and on-time results. Every time.</p>
+      <div class="hero-btns">
+        <a href="#quote" class="btn btn-orange">Get a Free Quote &rarr;</a>
+        <a href="#services" class="btn btn-white">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="number">10<span>+</span></div><div class="label">Years Experience</div></div>
+        <div class="hero-stat"><div class="number">500<span>+</span></div><div class="label">Projects Done</div></div>
+        <div class="hero-stat"><div class="number">4.9<span>/5</span></div><div class="label">Avg. Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <h3 style="color:white;margin-bottom:20px;text-align:center">Get Your Free Estimate</h3>
+        <div class="hero-form-group"><input type="text" placeholder="Your Name"></div>
+        <div class="hero-form-group"><input type="tel" placeholder="Phone Number"></div>
+        <div class="hero-form-group"><input type="email" placeholder="Email Address"></div>
+        <div class="hero-form-group">
+          <select>
+            <option value="">Select a Service</option>
+            <option>Kitchen Remodel</option>
+            <option>Bathroom Remodel</option>
+            <option>Roofing</option>
+            <option>Siding & Exterior</option>
+            <option>Deck & Patio</option>
+            <option>General Repairs</option>
+          </select>
+        </div>
+        <div class="hero-form-group"><textarea rows="3" placeholder="Tell us about your project..."></textarea></div>
+        <button class="hero-form-btn">Request Free Quote</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="container">
+    <div class="trust-grid reveal">
+      <div class="trust-item">
+        <div class="trust-icon">&#10003;</div>
+        <div><h4>Licensed & Bonded</h4><p>Fully licensed contractor</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#9830;</div>
+        <div><h4>Fully Insured</h4><p>Complete liability coverage</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#9733;</div>
+        <div><h4>10+ Years</h4><p>Trusted since 2014</p></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">&#10029;</div>
+        <div><h4>Warranty Backed</h4><p>5-year workmanship guarantee</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title reveal">What We Do</h2>
+    <div class="accent-line"></div>
+    <p class="section-subtitle reveal">From small repairs to major renovations, we handle every project with the same dedication to quality.</p>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">K</div>
+        <h4>Kitchen Remodeling</h4>
+        <p>Transform your kitchen with custom cabinetry, countertops, backsplash, and modern appliance installations. Full design-to-completion service.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">B</div>
+        <h4>Bathroom Renovation</h4>
+        <p>From simple updates to full gut-and-rebuild bathrooms. Walk-in showers, vanities, tile work, and fixture upgrades.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">R</div>
+        <h4>Roofing & Gutters</h4>
+        <p>Complete roof replacement, shingle repair, and seamless gutter installation. Storm damage assessment and insurance claim assistance.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">S</div>
+        <h4>Siding & Exterior</h4>
+        <p>Vinyl, fiber cement, and wood siding installation. Boost your curb appeal and protect your home from the elements.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">D</div>
+        <h4>Decks & Patios</h4>
+        <p>Custom deck building, patio construction, and pergolas. Create the perfect outdoor living space for your family.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">G</div>
+        <h4>General Repairs</h4>
+        <p>Drywall, painting, flooring, door and window replacement, and general handyman services. No job is too small.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="work">
+  <div class="container">
+    <h2 class="section-title reveal">Our Work</h2>
+    <div class="accent-line"></div>
+    <p class="section-subtitle reveal">See the transformation. Hover over each project to compare before and after.</p>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <div class="before">Before</div>
+        <div class="after">After</div>
+        <span class="gallery-label before-label">Before</span>
+        <span class="gallery-label after-label">After</span>
+        <span class="project-type">Kitchen Remodel</span>
+      </div>
+      <div class="gallery-item">
+        <div class="before">Before</div>
+        <div class="after">After</div>
+        <span class="gallery-label before-label">Before</span>
+        <span class="gallery-label after-label">After</span>
+        <span class="project-type">Bathroom Renovation</span>
+      </div>
+      <div class="gallery-item">
+        <div class="before">Before</div>
+        <div class="after">After</div>
+        <span class="gallery-label before-label">Before</span>
+        <span class="gallery-label after-label">After</span>
+        <span class="project-type">Deck Build</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <h2 class="section-title reveal">What Clients Say</h2>
+    <div class="accent-line"></div>
+    <p class="section-subtitle reveal">Don't take our word for it. Here's what our customers have to say about working with us.</p>
+    <div class="testimonials-grid reveal">
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"Summit completely transformed our kitchen. From the first consultation to the final walkthrough, everything was professional, on time, and within budget. We couldn't be happier with the result."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MJ</div>
+          <div class="author-info"><h4>Mark & Jennifer T.</h4><span>Kitchen Remodel | Overland Park</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"After the hail storm damaged our roof, Summit handled everything — from the insurance paperwork to the installation. New roof was done in two days. These guys are the real deal."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">RH</div>
+          <div class="author-info"><h4>Robert H.</h4><span>Roof Replacement | Lenexa</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>"We hired Summit for a bathroom remodel and ended up using them for our deck too. Incredible attention to detail, fair pricing, and the crew was always respectful of our home. Highly recommend!"</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SP</div>
+          <div class="author-info"><h4>Sarah P.</h4><span>Bath Remodel + Deck | Olathe</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <h2 class="section-title reveal">How It Works</h2>
+    <div class="accent-line"></div>
+    <p class="section-subtitle reveal">From first call to final walkthrough, we make the process simple and stress-free.</p>
+    <div class="process-grid reveal">
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <h4>Free Consultation</h4>
+        <p>We visit your home, assess the project, and provide a detailed, no-obligation estimate within 48 hours.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <h4>Design & Plan</h4>
+        <p>We finalize materials, timeline, and budget. You approve everything before a single nail is driven.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <h4>Expert Build</h4>
+        <p>Our skilled crew gets to work. Daily updates, clean job site, and zero surprises along the way.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">4</div>
+        <h4>Final Walkthrough</h4>
+        <p>We walk through every detail together. You don't pay the final invoice until you're 100% satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="section-title reveal">Get in Touch</h2>
+    <div class="accent-line"></div>
+    <p class="section-subtitle reveal">Ready to start your project? Fill out the form or give us a call. We respond within 24 hours.</p>
+    <div class="contact-grid reveal" id="quote">
+      <div class="contact-form">
+        <h3>Request a Free Quote</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(816) 555-0000"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@example.com"></div>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Kitchen Remodel</option>
+            <option>Bathroom Renovation</option>
+            <option>Roofing & Gutters</option>
+            <option>Siding & Exterior</option>
+            <option>Deck & Patio</option>
+            <option>General Repairs</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Project Details</label><textarea placeholder="Tell us about your project, budget range, and preferred timeline..."></textarea></div>
+        <button class="form-submit">Submit Request &rarr;</button>
+      </div>
+      <div class="contact-info-side">
+        <h3>Contact Info</h3>
+        <div class="ci-item">
+          <div class="ci-icon">&#9742;</div>
+          <div class="ci-text"><h4>Phone</h4><p>(816) 555-0234</p></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">&#9993;</div>
+          <div class="ci-text"><h4>Email</h4><p>info@summithomeservices.com</p></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">&#9200;</div>
+          <div class="ci-text"><h4>Hours</h4><p>Mon-Fri: 7:00 AM - 6:00 PM<br>Sat: 8:00 AM - 2:00 PM</p></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-icon">&#9906;</div>
+          <div class="ci-text"><h4>Office</h4><p>4820 State Line Road<br>Kansas City, KS 66103</p></div>
+        </div>
+        <div class="service-area">
+          <h4>Service Areas</h4>
+          <div class="area-tags">
+            <span class="area-tag">Kansas City</span>
+            <span class="area-tag">Overland Park</span>
+            <span class="area-tag">Olathe</span>
+            <span class="area-tag">Lenexa</span>
+            <span class="area-tag">Shawnee</span>
+            <span class="area-tag">Leawood</span>
+            <span class="area-tag">Prairie Village</span>
+            <span class="area-tag">Mission</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container reveal">
+    <h2>Ready to Transform Your Home?</h2>
+    <p>Get a free, no-obligation quote today. Most estimates delivered within 48 hours.</p>
+    <a href="#quote" class="btn btn-orange">Get Your Free Quote &rarr;</a>
+    <div class="cta-phone">Call <span>(816) 555-0234</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Summit Home Services</h4>
+        <p>Trusted home improvement contractor serving the Kansas City metro area since 2014. Licensed, insured, and committed to quality craftsmanship on every project.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#services">Kitchen Remodeling</a>
+        <a href="#services">Bathroom Renovation</a>
+        <a href="#services">Roofing & Gutters</a>
+        <a href="#services">Siding & Exterior</a>
+        <a href="#services">Decks & Patios</a>
+        <a href="#services">General Repairs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#work">Our Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Google Reviews</a>
+        <a href="#">Nextdoor</a>
+        <a href="#">BBB Profile</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2024 Summit Home Services. All rights reserved.</span>
+      <span>KS Contractor License #HC-2014-0892</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>{navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

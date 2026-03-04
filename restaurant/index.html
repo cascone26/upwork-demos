@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Golden Fork | Fine Dining & Craft Cocktails</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#d4a843;--gold-light:#e8c96a;--dark:#1a1a1a;--darker:#111;--warm:#2a1f14;
+  --cream:#f5f0e8;--text:#e8e0d0;--text-muted:#a89880;--accent:#c0392b;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Georgia','Times New Roman',serif;background:var(--darker);color:var(--text);overflow-x:hidden}
+
+/* Utility */
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+.section-title{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--gold);text-align:center;margin-bottom:12px;letter-spacing:2px;text-transform:uppercase}
+.section-subtitle{text-align:center;color:var(--text-muted);font-style:italic;margin-bottom:48px;font-size:1.05rem}
+.divider{width:80px;height:2px;background:var(--gold);margin:16px auto 0;opacity:.6}
+section{padding:80px 0}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:all .4s}
+nav.scrolled{background:rgba(17,17,17,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.5);padding:12px 0}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.5rem;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:bold;text-decoration:none}
+.logo span{color:var(--text);font-weight:normal;font-size:.9rem;display:block;letter-spacing:5px;text-align:center}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text);text-decoration:none;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:2px;background:var(--gold);transition:all .3s}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(ellipse at 20% 50%,rgba(212,168,67,.12) 0%,transparent 50%),
+  radial-gradient(ellipse at 80% 30%,rgba(192,57,43,.08) 0%,transparent 40%),
+  radial-gradient(ellipse at 50% 80%,rgba(42,31,20,.9) 0%,transparent 60%),
+  linear-gradient(180deg,rgba(17,17,17,.3) 0%,rgba(42,31,20,.8) 50%,rgba(17,17,17,1) 100%);z-index:1}
+.hero-bg{position:absolute;inset:0;background:
+  repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(212,168,67,.03) 1deg,transparent 2deg) 0 0/200px 200px,
+  radial-gradient(circle at 30% 40%,rgba(212,168,67,.06) 0%,transparent 30%),
+  radial-gradient(circle at 70% 60%,rgba(192,57,43,.04) 0%,transparent 25%),
+  var(--darker);animation:heroPulse 8s ease-in-out infinite alternate}
+@keyframes heroPulse{0%{opacity:.8}100%{opacity:1}}
+.hero-content{position:relative;z-index:2;padding:0 24px}
+.hero-tagline{font-size:clamp(.8rem,2vw,1rem);letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);color:var(--cream);margin-bottom:16px;line-height:1.1;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-desc{font-size:clamp(1rem,2vw,1.2rem);color:var(--text-muted);max-width:500px;margin:0 auto 36px;line-height:1.6;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards}
+.btn{display:inline-block;padding:14px 36px;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s;font-family:inherit}
+.btn-primary{background:var(--gold);color:var(--dark);border:2px solid var(--gold)}
+.btn-primary:hover{background:transparent;color:var(--gold)}
+.btn-outline{background:transparent;color:var(--cream);border:2px solid rgba(232,224,208,.3)}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* Scroll animations */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.23,1,.32,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* Features strip */
+.features{background:var(--warm);padding:40px 0;border-top:1px solid rgba(212,168,67,.15);border-bottom:1px solid rgba(212,168,67,.15)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
+.feature-item{padding:16px}
+.feature-icon{font-size:1.6rem;color:var(--gold);margin-bottom:8px;display:block;font-style:normal}
+.feature-item h4{color:var(--cream);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+.feature-item p{color:var(--text-muted);font-size:.85rem}
+
+/* Menu */
+.menu-section{background:var(--darker)}
+.menu-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:48px;flex-wrap:wrap}
+.menu-tab{padding:10px 24px;background:transparent;border:1px solid rgba(212,168,67,.25);color:var(--text-muted);cursor:pointer;font-family:inherit;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+.menu-tab.active,.menu-tab:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.menu-category{display:none}
+.menu-category.active{display:block}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(212,168,67,.08)}
+.menu-item:last-child{border-bottom:none}
+.menu-item-info h4{color:var(--cream);font-size:1rem;margin-bottom:4px}
+.menu-item-info p{color:var(--text-muted);font-size:.85rem;font-style:italic}
+.menu-price{color:var(--gold);font-size:1.1rem;white-space:nowrap;margin-left:16px;font-weight:bold}
+
+/* About */
+.about-section{background:linear-gradient(180deg,var(--darker) 0%,var(--warm) 100%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-image{aspect-ratio:4/3;background:
+  radial-gradient(ellipse at 40% 40%,rgba(212,168,67,.15) 0%,transparent 60%),
+  linear-gradient(135deg,var(--warm) 0%,var(--dark) 100%);
+  border:1px solid rgba(212,168,67,.15);display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--gold);opacity:.3}
+.about-text h3{color:var(--gold);font-size:1.6rem;margin-bottom:16px}
+.about-text p{color:var(--text-muted);line-height:1.8;margin-bottom:16px;font-size:.95rem}
+.about-text .signature{color:var(--gold);font-style:italic;font-size:1.1rem;margin-top:24px}
+
+/* Gallery */
+.gallery-section{background:var(--warm)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.gallery-item{aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer}
+.gallery-item .gallery-bg{position:absolute;inset:0;transition:transform .5s}
+.gallery-item:nth-child(1) .gallery-bg{background:linear-gradient(135deg,#8B4513,#D2691E,#CD853F)}
+.gallery-item:nth-child(2) .gallery-bg{background:linear-gradient(135deg,#2E1503,#5C2E0A,#8B4513)}
+.gallery-item:nth-child(3) .gallery-bg{background:linear-gradient(135deg,#C0392B,#E74C3C,#d4a843)}
+.gallery-item:nth-child(4) .gallery-bg{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)}
+.gallery-item:nth-child(5) .gallery-bg{background:linear-gradient(135deg,#2d3436,#636e72,#b2bec3)}
+.gallery-item:nth-child(6) .gallery-bg{background:linear-gradient(135deg,#6B3A2A,#A0522D,#DEB887)}
+.gallery-item:hover .gallery-bg{transform:scale(1.08)}
+.gallery-item .gallery-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:1rem;letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.3);opacity:0;transition:opacity .3s}
+.gallery-item:hover .gallery-label{opacity:1}
+
+/* Hours & Location */
+.info-section{background:var(--darker)}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.info-card{background:rgba(42,31,20,.4);border:1px solid rgba(212,168,67,.1);padding:36px;text-align:center}
+.info-card h3{color:var(--gold);font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
+.hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(212,168,67,.06);color:var(--text-muted);font-size:.9rem}
+.hours-row:last-child{border-bottom:none}
+.hours-row span:first-child{color:var(--cream)}
+.map-placeholder{width:100%;aspect-ratio:16/9;background:
+  linear-gradient(135deg,rgba(42,31,20,.6),rgba(26,26,26,.8)),
+  repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(212,168,67,.03) 20px,rgba(212,168,67,.03) 21px),
+  repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(212,168,67,.03) 20px,rgba(212,168,67,.03) 21px);
+  display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.9rem;margin-top:16px;border:1px solid rgba(212,168,67,.08)}
+.address{color:var(--text-muted);line-height:1.8;font-size:.95rem}
+.address strong{color:var(--cream);display:block;margin-bottom:8px}
+
+/* Reservation CTA */
+.cta-section{padding:100px 0;text-align:center;background:
+  radial-gradient(ellipse at center,rgba(212,168,67,.08) 0%,transparent 60%),
+  var(--warm)}
+.cta-section h2{font-size:clamp(2rem,5vw,3rem);color:var(--cream);margin-bottom:16px}
+.cta-section p{color:var(--text-muted);font-size:1.1rem;margin-bottom:36px}
+.cta-section .btn{font-size:1rem;padding:18px 48px}
+
+/* Footer */
+footer{background:var(--darker);border-top:1px solid rgba(212,168,67,.1);padding:40px 0;text-align:center}
+footer .logo{font-size:1.2rem;display:inline-block;margin-bottom:16px}
+footer p{color:var(--text-muted);font-size:.8rem}
+footer .social-links{display:flex;gap:24px;justify-content:center;margin:16px 0}
+footer .social-links a{color:var(--text-muted);text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+footer .social-links a:hover{color:var(--gold)}
+
+/* Mobile */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(17,17,17,.98);flex-direction:column;padding:24px;gap:20px;text-align:center}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .about-grid,.info-grid{grid-template-columns:1fr}
+  .menu-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+}
+@media(max-width:480px){
+  .gallery-grid{grid-template-columns:1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+  .btn{width:100%;max-width:280px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container">
+    <a href="#" class="logo">The Golden Fork<span>Est. 2018</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#info">Visit</a></li>
+      <li><a href="#reserve" class="btn btn-primary" style="padding:8px 20px;font-size:.75rem">Reserve</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-tagline">Fine Dining & Craft Cocktails</p>
+    <h1>Where Every Meal<br>Becomes a <em>Memory</em></h1>
+    <p class="hero-desc">Seasonal ingredients, bold flavors, and an atmosphere that turns dinner into an experience worth savoring.</p>
+    <div class="hero-btns">
+      <a href="#reserve" class="btn btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn btn-outline">View Menu</a>
+    </div>
+  </div>
+</section>
+
+<div class="features">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <span class="feature-icon">&diams;</span>
+        <h4>Farm to Table</h4>
+        <p>Locally sourced ingredients</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">&hearts;</span>
+        <h4>Craft Cocktails</h4>
+        <p>Handcrafted by our mixologists</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">&starf;</span>
+        <h4>Private Dining</h4>
+        <p>Intimate spaces for events</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">&sung;</span>
+        <h4>Live Music</h4>
+        <p>Jazz every Friday & Saturday</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="menu-section" id="menu">
+  <div class="container">
+    <h2 class="section-title reveal">Our Menu</h2>
+    <p class="section-subtitle reveal">Seasonally inspired, locally sourced</p>
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" data-tab="appetizers">Appetizers</button>
+      <button class="menu-tab" data-tab="entrees">Entr&eacute;es</button>
+      <button class="menu-tab" data-tab="desserts">Desserts</button>
+      <button class="menu-tab" data-tab="drinks">Drinks</button>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-category active" id="appetizers">
+        <div class="menu-item"><div class="menu-item-info"><h4>Burrata & Heirloom Tomato</h4><p>Aged balsamic, basil oil, sea salt crostini</p></div><span class="menu-price">$16</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Seared Scallops</h4><p>Cauliflower puree, brown butter, capers</p></div><span class="menu-price">$19</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Charcuterie Board</h4><p>Artisan cheeses, cured meats, honeycomb, fig jam</p></div><span class="menu-price">$24</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Tuna Tartare</h4><p>Avocado, sesame, wonton crisps, yuzu aioli</p></div><span class="menu-price">$18</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>French Onion Soup</h4><p>Gruy&egrave;re crouton, sherry reduction</p></div><span class="menu-price">$14</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Roasted Beet Salad</h4><p>Goat cheese, candied walnuts, arugula, citrus vinaigrette</p></div><span class="menu-price">$15</span></div>
+      </div>
+      <div class="menu-category" id="entrees">
+        <div class="menu-item"><div class="menu-item-info"><h4>Filet Mignon</h4><p>8oz center cut, truffle mash, asparagus, red wine demi</p></div><span class="menu-price">$48</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Pan-Seared Salmon</h4><p>Lemon dill beurre blanc, roasted fingerlings, haricots verts</p></div><span class="menu-price">$36</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Braised Short Rib</h4><p>Creamy polenta, gremolata, roasted root vegetables</p></div><span class="menu-price">$42</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Herb-Crusted Rack of Lamb</h4><p>Rosemary jus, roasted garlic mash, broccolini</p></div><span class="menu-price">$46</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Lobster Risotto</h4><p>Saffron arborio, mascarpone, chive oil</p></div><span class="menu-price">$44</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Wild Mushroom Pasta</h4><p>Pappardelle, truffle cream, pecorino, fresh thyme</p></div><span class="menu-price">$28</span></div>
+      </div>
+      <div class="menu-category" id="desserts">
+        <div class="menu-item"><div class="menu-item-info"><h4>Cr&egrave;me Br&ucirc;l&eacute;e</h4><p>Tahitian vanilla bean, torched caramel</p></div><span class="menu-price">$14</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Chocolate Lava Cake</h4><p>Molten center, raspberry coulis, vanilla gelato</p></div><span class="menu-price">$16</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Tiramisu</h4><p>Espresso-soaked ladyfingers, mascarpone, cocoa</p></div><span class="menu-price">$14</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Panna Cotta</h4><p>Passion fruit, toasted coconut, mango compote</p></div><span class="menu-price">$13</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Artisan Cheese Selection</h4><p>Three selections, quince paste, honeycomb, crackers</p></div><span class="menu-price">$18</span></div>
+      </div>
+      <div class="menu-category" id="drinks">
+        <div class="menu-item"><div class="menu-item-info"><h4>The Golden Hour</h4><p>Bourbon, honey syrup, lemon, gold flake</p></div><span class="menu-price">$16</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Lavender Martini</h4><p>Gin, lavender syrup, lemon, egg white foam</p></div><span class="menu-price">$15</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Smoky Old Fashioned</h4><p>Mezcal, maple, mole bitters, orange peel</p></div><span class="menu-price">$17</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Seasonal Sangria</h4><p>Rotating fruit, house red, brandy, spice</p></div><span class="menu-price">$13</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Wine by the Glass</h4><p>Rotating selection — ask your server</p></div><span class="menu-price">$14+</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Espresso Martini</h4><p>Vodka, Kahl&uacute;a, fresh-pulled espresso</p></div><span class="menu-price">$16</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-image">&loz;</div>
+      <div class="about-text">
+        <h3>A Passion for Fine Cuisine</h3>
+        <p>The Golden Fork was born from a simple belief: that extraordinary food, served in a warm and inviting atmosphere, has the power to bring people together in a way nothing else can.</p>
+        <p>Chef Marcus Rivera brings over 20 years of culinary experience from Michelin-starred kitchens across New York and Paris. Every dish on our menu tells a story — from the locally sourced ingredients to the time-honored techniques that make each plate a work of art.</p>
+        <p>We invite you to slow down, savor each bite, and let us create an evening you won't soon forget.</p>
+        <p class="signature">— Chef Marcus Rivera, Executive Chef & Owner</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <h2 class="section-title reveal">The Experience</h2>
+    <p class="section-subtitle reveal">A glimpse into our world</p>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">The Dining Room</div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Chef's Kitchen</div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Craft Cocktails</div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Private Events</div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Wine Cellar</div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Seasonal Dishes</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section" id="info">
+  <div class="container">
+    <h2 class="section-title reveal">Visit Us</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle reveal">We look forward to welcoming you</p>
+    <div class="info-grid reveal">
+      <div class="info-card">
+        <h3>Hours</h3>
+        <div class="hours-row"><span>Monday</span><span>Closed</span></div>
+        <div class="hours-row"><span>Tuesday - Thursday</span><span>5:00 PM - 10:00 PM</span></div>
+        <div class="hours-row"><span>Friday - Saturday</span><span>5:00 PM - 11:00 PM</span></div>
+        <div class="hours-row"><span>Sunday</span><span>4:00 PM - 9:00 PM</span></div>
+        <div class="hours-row"><span>Sunday Brunch</span><span>10:00 AM - 2:00 PM</span></div>
+      </div>
+      <div class="info-card">
+        <h3>Location</h3>
+        <div class="address">
+          <strong>The Golden Fork</strong>
+          742 Westport Road<br>
+          Kansas City, MO 64111<br><br>
+          (816) 555-0142<br>
+          hello@thegoldenfork.com
+        </div>
+        <div class="map-placeholder">Interactive Map</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="reserve">
+  <div class="container reveal">
+    <h2>Ready for an Unforgettable Evening?</h2>
+    <p>Reserve your table today and let us take care of the rest.</p>
+    <a href="#" class="btn btn-primary">Make a Reservation</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="#" class="logo">The Golden Fork</a>
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Yelp</a>
+    </div>
+    <p>&copy; 2024 The Golden Fork. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+
+// Hamburger
+const hamburger=document.getElementById('hamburger');
+const navLinks=document.getElementById('navLinks');
+hamburger.addEventListener('click',()=>{navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+// Menu tabs
+document.querySelectorAll('.menu-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.menu-category').forEach(c=>c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+reveals.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
