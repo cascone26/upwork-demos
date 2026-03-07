@@ -4,166 +4,235 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Grace Community Church | Welcome Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --primary:#2c5282;--primary-dark:#1a365d;--primary-light:#4299e1;
-  --gold:#d69e2e;--gold-light:#ecc94b;
-  --cream:#faf9f6;--white:#ffffff;--light:#f0f4f8;
-  --text:#2d3748;--text-muted:#718096;--text-light:#a0aec0;
+  --primary:#1e3a5f;--primary-dark:#0f2440;--primary-light:#2d5a8e;
+  --gold:#c19a3e;--gold-light:#d4b256;--gold-dim:rgba(193,154,62,.12);
+  --cream:#faf8f4;--white:#ffffff;--light:#f4f1ec;--lighter:#faf8f4;
+  --text:#2a2f36;--text-muted:#6b7280;--text-light:#9ca3af;
+  --warm:#f8f5ef;
+  --radius:12px;
 }
 html{scroll-behavior:smooth;font-size:16px}
-body{font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;color:var(--text);overflow-x:hidden;background:var(--cream)}
+body{font-family:'Inter',sans-serif;color:var(--text);overflow-x:hidden;background:var(--cream);-webkit-font-smoothing:antialiased}
 
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
-.section-title{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--primary-dark);text-align:center;margin-bottom:8px;font-weight:300;letter-spacing:1px}
-.section-subtitle{text-align:center;color:var(--text-muted);margin-bottom:48px;font-size:1.05rem;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.6}
-.gold-line{width:60px;height:3px;background:var(--gold);margin:16px auto 20px;border-radius:2px}
-section{padding:80px 0}
+.container{max-width:1140px;margin:0 auto;padding:0 28px}
+.section-label{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:10px;font-weight:600}
+.section-title{font-family:'Lora',serif;font-size:clamp(1.8rem,4vw,2.8rem);color:var(--primary-dark);text-align:center;margin-bottom:12px;font-weight:500;line-height:1.2}
+.section-subtitle{text-align:center;color:var(--text-muted);margin-bottom:56px;font-size:.95rem;max-width:540px;margin-left:auto;margin-right:auto;line-height:1.7;font-weight:400}
+.gold-line{width:48px;height:3px;background:var(--gold);margin:16px auto 20px;border-radius:2px}
+section{padding:96px 0}
 
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(0,0,0,.06);padding:14px 0;transition:all .3s}
-nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.08)}
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.92);backdrop-filter:blur(20px) saturate(1.8);padding:16px 0;transition:all .4s cubic-bezier(.4,0,.2,1);border-bottom:1px solid rgba(0,0,0,.04)}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.06);padding:12px 0}
 nav .container{display:flex;justify-content:space-between;align-items:center}
-.logo{text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo-icon{width:36px;height:36px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:1.2rem;font-weight:bold;position:relative}
-.logo-icon::after{content:'';position:absolute;width:14px;height:20px;border:2px solid white;border-radius:0 0 7px 7px;top:8px;border-top:none}
-.logo-icon::before{content:'';position:absolute;width:2px;height:10px;background:white;top:5px}
-.logo-text{font-size:1.1rem;color:var(--primary-dark);font-weight:600}
-.logo-text span{display:block;font-size:.7rem;color:var(--text-muted);font-weight:400;letter-spacing:2px;text-transform:uppercase}
-.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
-.nav-links a{color:var(--text);text-decoration:none;font-size:.85rem;font-weight:500;transition:color .3s}
-.nav-links a:hover{color:var(--primary)}
-.nav-cta{background:var(--primary);color:white!important;padding:10px 24px;border-radius:6px;font-size:.85rem!important;transition:background .3s!important}
-.nav-cta:hover{background:var(--primary-dark)!important}
+.logo{text-decoration:none;display:flex;align-items:center;gap:12px}
+.logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0}
+.logo-icon::before{content:'';position:absolute;width:2px;height:12px;background:white;top:6px;border-radius:1px}
+.logo-icon::after{content:'';position:absolute;width:12px;height:16px;border:2px solid white;border-radius:0 0 6px 6px;top:10px;border-top:none}
+.logo-text{font-family:'Lora',serif;font-size:1.15rem;color:var(--primary-dark);font-weight:600;line-height:1.2}
+.logo-text span{display:block;font-family:'Inter',sans-serif;font-size:.62rem;color:var(--text-muted);font-weight:400;letter-spacing:2px;text-transform:uppercase;margin-top:1px}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .3s;position:relative}
+.nav-links a:not(.nav-cta)::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);border-radius:1px;transition:width .3s}
+.nav-links a:hover{color:var(--primary-dark)}
+.nav-links a:not(.nav-cta):hover::after{width:100%}
+.nav-cta{background:var(--primary)!important;color:white!important;padding:11px 28px;border-radius:8px;font-weight:600!important;transition:all .3s!important;box-shadow:0 2px 8px rgba(30,58,95,.15)}
+.nav-cta:hover{background:var(--primary-dark)!important;transform:translateY(-1px);box-shadow:0 4px 16px rgba(30,58,95,.2)!important}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
-.hamburger span{width:22px;height:2px;background:var(--primary-dark);transition:all .3s}
+.hamburger span{width:22px;height:2px;background:var(--primary-dark);transition:all .3s;transform-origin:center}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
-/* Hero */
+/* ===== HERO ===== */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;background:var(--primary-dark)}
 .hero::before{content:'';position:absolute;inset:0;background:
-  radial-gradient(ellipse at 30% 20%,rgba(66,153,225,.2) 0%,transparent 50%),
-  radial-gradient(ellipse at 70% 80%,rgba(214,158,46,.1) 0%,transparent 40%),
-  linear-gradient(180deg,var(--primary-dark) 0%,#1a365d 100%);z-index:1}
-.hero-pattern{position:absolute;inset:0;opacity:.04;background:
-  radial-gradient(circle at 20px 20px,white 1px,transparent 1px);background-size:40px 40px}
-.hero-content{position:relative;z-index:2;text-align:center;width:100%;padding:0 24px}
-.hero-welcome{font-size:clamp(.8rem,2vw,.95rem);letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;font-weight:500;opacity:0;animation:fadeUp .8s .3s forwards}
-.hero h1{font-size:clamp(2.4rem,6vw,4rem);color:white;margin-bottom:20px;font-weight:300;line-height:1.2;opacity:0;animation:fadeUp .8s .5s forwards}
+  radial-gradient(ellipse at 20% 30%,rgba(45,90,142,.25) 0%,transparent 50%),
+  radial-gradient(ellipse at 80% 70%,rgba(193,154,62,.08) 0%,transparent 40%),
+  linear-gradient(160deg,var(--primary-dark) 0%,#142d4d 40%,var(--primary) 100%);z-index:1}
+.hero-pattern{position:absolute;inset:0;z-index:2;opacity:.03;background:
+  radial-gradient(circle at 24px 24px,white 1.5px,transparent 1.5px);background-size:48px 48px}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(100px);z-index:1}
+.hero-glow-1{background:rgba(45,90,142,.2);top:-150px;right:-100px;animation:floatGlow 10s ease-in-out infinite alternate}
+.hero-glow-2{background:rgba(193,154,62,.08);bottom:-200px;left:-100px;animation:floatGlow 12s ease-in-out infinite alternate-reverse}
+@keyframes floatGlow{0%{transform:translate(0,0)}100%{transform:translate(20px,30px)}}
+.hero-content{position:relative;z-index:3;text-align:center;width:100%;padding:0 24px;max-width:720px;margin:0 auto}
+.hero-welcome{font-size:.72rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;font-weight:600;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero h1{font-family:'Lora',serif;font-size:clamp(2.6rem,6vw,4.2rem);color:white;margin-bottom:24px;font-weight:400;line-height:1.15;opacity:0;animation:fadeUp .8s .5s forwards}
 .hero h1 strong{font-weight:600}
-.hero-desc{font-size:clamp(1rem,2vw,1.15rem);color:rgba(255,255,255,.7);max-width:560px;margin:0 auto 24px;line-height:1.7;opacity:0;animation:fadeUp .8s .7s forwards}
-.hero-times{display:flex;gap:32px;justify-content:center;margin-bottom:36px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards}
-.hero-time{text-align:center}
-.hero-time .label{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
-.hero-time .time{color:white;font-size:1.1rem;font-weight:300}
+.hero-desc{font-size:clamp(.95rem,1.8vw,1.1rem);color:rgba(255,255,255,.6);max-width:520px;margin:0 auto 28px;line-height:1.8;font-weight:300;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-times{display:flex;gap:40px;justify-content:center;margin-bottom:40px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards}
+.hero-time{text-align:center;padding:16px 24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;backdrop-filter:blur(10px)}
+.hero-time .label{font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:600}
+.hero-time .time{color:white;font-size:1.05rem;font-weight:300;font-family:'Lora',serif}
 .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .8s 1.1s forwards}
-.btn{display:inline-block;padding:14px 32px;font-size:.85rem;font-weight:600;letter-spacing:1px;text-decoration:none;border-radius:6px;transition:all .3s;border:none;cursor:pointer;font-family:inherit}
-.btn-primary{background:var(--gold);color:var(--primary-dark)}
-.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 4px 12px rgba(214,158,46,.3)}
-.btn-outline-light{background:transparent;color:white;border:2px solid rgba(255,255,255,.3)}
-.btn-outline-light:hover{border-color:white;background:rgba(255,255,255,.1)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 32px;font-size:.82rem;font-weight:600;letter-spacing:.5px;text-decoration:none;border-radius:10px;transition:all .4s cubic-bezier(.4,0,.2,1);border:none;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-gold{background:var(--gold);color:var(--primary-dark)}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 6px 20px rgba(193,154,62,.3)}
+.btn-outline-light{background:transparent;color:white;border:2px solid rgba(255,255,255,.2)}
+.btn-outline-light:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.05)}
+.btn-primary{background:var(--primary);color:white}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px);box-shadow:0 6px 20px rgba(30,58,95,.3)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 
-.reveal{opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.23,1,.32,1)}
+.reveal{opacity:0;transform:translateY(28px);transition:all .7s cubic-bezier(.23,1,.32,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
 
-/* Service Times Banner */
-.times-banner{background:white;padding:48px 0;box-shadow:0 1px 0 rgba(0,0,0,.06)}
-.times-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;text-align:center}
-.time-card{padding:24px 16px}
-.time-card-icon{width:48px;height:48px;border-radius:50%;background:var(--light);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--primary);font-size:1.2rem}
-.time-card h4{color:var(--primary-dark);font-size:.95rem;margin-bottom:6px;font-weight:600}
-.time-card p{color:var(--text-muted);font-size:.9rem;line-height:1.5}
-.time-card .time-highlight{color:var(--primary);font-weight:600;font-size:1rem}
+/* ===== SERVICE TIMES ===== */
+.times-banner{background:var(--white);padding:56px 0;border-bottom:1px solid rgba(0,0,0,.04)}
+.times-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.time-card{padding:28px 16px;border-radius:16px;transition:all .4s;border:1px solid transparent}
+.time-card:hover{background:var(--light);border-color:rgba(0,0,0,.04);transform:translateY(-4px)}
+.time-card-icon{width:52px;height:52px;border-radius:14px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:var(--gold);font-size:1.2rem;transition:all .3s}
+.time-card:hover .time-card-icon{background:var(--gold);color:white}
+.time-card h4{font-family:'Lora',serif;color:var(--primary-dark);font-size:.95rem;margin-bottom:8px;font-weight:500}
+.time-card .time-highlight{color:var(--primary);font-weight:600;font-size:.95rem;margin-bottom:4px}
+.time-card p:last-child{color:var(--text-muted);font-size:.82rem}
 
-/* About / Mission */
-.about{background:var(--cream)}
-.about-content{max-width:700px;margin:0 auto;text-align:center}
-.about-content p{color:var(--text-muted);line-height:1.8;font-size:1.05rem;margin-bottom:16px}
-.about-verse{margin-top:32px;padding:24px;background:white;border-left:3px solid var(--gold);text-align:left;border-radius:0 8px 8px 0}
-.about-verse p{font-style:italic;color:var(--text);margin-bottom:8px;font-size:1rem}
-.about-verse cite{color:var(--gold);font-style:normal;font-weight:600;font-size:.85rem}
+/* ===== ABOUT ===== */
+.about{background:var(--cream);position:relative}
+.about-content{max-width:680px;margin:0 auto;text-align:center}
+.about-content p{color:var(--text-muted);line-height:1.9;font-size:1rem;margin-bottom:18px;font-weight:400}
+.about-verse{margin-top:36px;padding:28px 32px;background:var(--white);border-left:3px solid var(--gold);text-align:left;border-radius:0 12px 12px 0;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.about-verse p{font-family:'Lora',serif;font-style:italic;color:var(--primary-dark);margin-bottom:10px;font-size:1.05rem;line-height:1.6}
+.about-verse cite{color:var(--gold);font-style:normal;font-weight:600;font-size:.8rem;letter-spacing:1px}
 
-/* Ministries */
-.ministries{background:white}
-.ministries-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
-.ministry-card{padding:32px;border:1px solid rgba(0,0,0,.06);border-radius:12px;transition:all .3s;background:var(--cream)}
-.ministry-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.06);border-color:var(--primary-light)}
-.ministry-icon{width:50px;height:50px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:white;font-size:1.4rem;font-weight:bold}
-.ministry-card h4{color:var(--primary-dark);font-size:1.05rem;margin-bottom:8px;font-weight:600}
-.ministry-card p{color:var(--text-muted);font-size:.9rem;line-height:1.6}
-.ministry-card:nth-child(2) .ministry-icon{background:var(--gold)}
-.ministry-card:nth-child(3) .ministry-icon{background:#48bb78}
-.ministry-card:nth-child(4) .ministry-icon{background:#ed8936}
-.ministry-card:nth-child(5) .ministry-icon{background:#9f7aea}
-.ministry-card:nth-child(6) .ministry-icon{background:#fc8181}
+/* ===== MINISTRIES ===== */
+.ministries{background:var(--white)}
+.ministries-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ministry-card{padding:36px 28px;border:1px solid rgba(0,0,0,.05);border-radius:16px;transition:all .4s;background:var(--cream);position:relative;overflow:hidden}
+.ministry-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.ministry-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.06);border-color:transparent}
+.ministry-card:hover::before{transform:scaleX(1)}
+.ministry-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:white;font-size:1.2rem;font-weight:700;transition:transform .3s}
+.ministry-card:hover .ministry-icon{transform:scale(1.05)}
+.ministry-card:nth-child(1) .ministry-icon{background:linear-gradient(135deg,var(--primary),var(--primary-light))}
+.ministry-card:nth-child(1)::before{background:var(--primary)}
+.ministry-card:nth-child(2) .ministry-icon{background:linear-gradient(135deg,var(--gold),var(--gold-light))}
+.ministry-card:nth-child(2)::before{background:var(--gold)}
+.ministry-card:nth-child(3) .ministry-icon{background:linear-gradient(135deg,#059669,#34d399)}
+.ministry-card:nth-child(3)::before{background:#059669}
+.ministry-card:nth-child(4) .ministry-icon{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.ministry-card:nth-child(4)::before{background:#d97706}
+.ministry-card:nth-child(5) .ministry-icon{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.ministry-card:nth-child(5)::before{background:#7c3aed}
+.ministry-card:nth-child(6) .ministry-icon{background:linear-gradient(135deg,#dc2626,#f87171)}
+.ministry-card:nth-child(6)::before{background:#dc2626}
+.ministry-card h4{font-family:'Lora',serif;color:var(--primary-dark);font-size:1.05rem;margin-bottom:8px;font-weight:500}
+.ministry-card p{color:var(--text-muted);font-size:.88rem;line-height:1.7}
 
-/* Events */
-.events{background:var(--light)}
+/* ===== TESTIMONIALS ===== */
+.testimonials-section{background:var(--light);position:relative;overflow:hidden}
+.testimonials-section::before{content:'';position:absolute;top:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:var(--gold-dim);filter:blur(80px)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{background:var(--white);border-radius:16px;padding:36px;border:1px solid rgba(0,0,0,.04);transition:all .4s;position:relative}
+.testimonial-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.testimonial-card .quote-mark{font-family:'Lora',serif;font-size:3rem;color:var(--gold);opacity:.3;line-height:1;margin-bottom:4px}
+.testimonial-card .stars{color:var(--gold);font-size:.8rem;letter-spacing:2px;margin-bottom:14px}
+.testimonial-card .text{color:var(--text-muted);font-size:.9rem;line-height:1.8;margin-bottom:24px;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid rgba(0,0,0,.04)}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:white}
+.testimonial-card:nth-child(1) .testimonial-avatar{background:linear-gradient(135deg,var(--primary),var(--primary-light))}
+.testimonial-card:nth-child(2) .testimonial-avatar{background:linear-gradient(135deg,var(--gold),var(--gold-light))}
+.testimonial-card:nth-child(3) .testimonial-avatar{background:linear-gradient(135deg,#059669,#34d399)}
+.testimonial-author h4{font-size:.88rem;color:var(--primary-dark);font-weight:600}
+.testimonial-author span{font-size:.72rem;color:var(--text-light);display:block;margin-top:2px}
+
+/* ===== EVENTS ===== */
+.events{background:var(--cream)}
 .events-list{max-width:700px;margin:0 auto}
-.event-item{display:flex;gap:20px;padding:24px;background:white;border-radius:12px;margin-bottom:16px;transition:transform .3s;align-items:center}
-.event-item:hover{transform:translateX(4px)}
-.event-date{text-align:center;min-width:64px;padding:12px;background:var(--primary);border-radius:8px;color:white}
-.event-date .month{font-size:.65rem;text-transform:uppercase;letter-spacing:2px;display:block}
-.event-date .day{font-size:1.6rem;font-weight:700;display:block;line-height:1.2}
-.event-info h4{color:var(--primary-dark);font-size:1rem;margin-bottom:4px}
-.event-info p{color:var(--text-muted);font-size:.85rem;line-height:1.5}
-.event-info .event-time{color:var(--gold);font-weight:600;font-size:.8rem;margin-top:4px}
+.event-item{display:flex;gap:24px;padding:28px;background:var(--white);border-radius:16px;margin-bottom:16px;transition:all .4s;align-items:center;border:1px solid rgba(0,0,0,.03)}
+.event-item:hover{transform:translateX(4px);box-shadow:0 6px 24px rgba(0,0,0,.05);border-color:rgba(193,154,62,.15)}
+.event-date{text-align:center;min-width:68px;padding:14px;background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:12px;color:white;flex-shrink:0}
+.event-date .month{font-size:.6rem;text-transform:uppercase;letter-spacing:2px;display:block;font-weight:600;opacity:.8}
+.event-date .day{font-size:1.8rem;font-weight:700;display:block;line-height:1.2}
+.event-info h4{font-family:'Lora',serif;color:var(--primary-dark);font-size:1.05rem;margin-bottom:6px;font-weight:500}
+.event-info p{color:var(--text-muted);font-size:.85rem;line-height:1.6}
+.event-info .event-time{color:var(--gold);font-weight:600;font-size:.78rem;margin-top:6px;letter-spacing:.5px}
 
-/* Staff */
-.staff{background:var(--cream)}
-.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;text-align:center}
-.staff-card{padding:32px 16px}
-.staff-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-size:2rem;color:white;font-weight:300}
+/* ===== STAFF ===== */
+.staff{background:var(--white)}
+.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:center}
+.staff-card{padding:36px 20px;border-radius:16px;transition:all .4s;border:1px solid transparent}
+.staff-card:hover{background:var(--light);border-color:rgba(0,0,0,.04);transform:translateY(-4px)}
+.staff-avatar{width:100px;height:100px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:'Lora',serif;font-size:1.8rem;color:white;font-weight:400;position:relative}
+.staff-avatar::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--gold);opacity:.3}
 .staff-card:nth-child(1) .staff-avatar{background:linear-gradient(135deg,var(--primary),var(--primary-light))}
-.staff-card:nth-child(2) .staff-avatar{background:linear-gradient(135deg,var(--gold),#ecc94b)}
-.staff-card:nth-child(3) .staff-avatar{background:linear-gradient(135deg,#48bb78,#68d391)}
-.staff-card h4{color:var(--primary-dark);font-size:1rem;margin-bottom:4px}
-.staff-card .staff-role{color:var(--gold);font-size:.8rem;letter-spacing:1px;text-transform:uppercase;font-weight:600;margin-bottom:8px}
-.staff-card p{color:var(--text-muted);font-size:.85rem;line-height:1.5}
+.staff-card:nth-child(2) .staff-avatar{background:linear-gradient(135deg,var(--gold),#d4b256)}
+.staff-card:nth-child(3) .staff-avatar{background:linear-gradient(135deg,#059669,#34d399)}
+.staff-card h4{font-family:'Lora',serif;color:var(--primary-dark);font-size:1.05rem;margin-bottom:6px;font-weight:500}
+.staff-card .staff-role{color:var(--gold);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.staff-card p{color:var(--text-muted);font-size:.85rem;line-height:1.6}
 
-/* Contact / Location */
-.contact{background:white}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.contact-info h3{color:var(--primary-dark);font-size:1.3rem;margin-bottom:20px}
-.contact-detail{display:flex;gap:12px;margin-bottom:20px;align-items:flex-start}
-.contact-icon{width:40px;height:40px;border-radius:8px;background:var(--light);display:flex;align-items:center;justify-content:center;color:var(--primary);font-weight:bold;flex-shrink:0;font-size:.9rem}
-.contact-text h4{color:var(--text);font-size:.9rem;margin-bottom:2px}
-.contact-text p{color:var(--text-muted);font-size:.85rem;line-height:1.5}
-.map-placeholder{width:100%;height:100%;min-height:300px;background:
-  linear-gradient(135deg,var(--light),#e2e8f0),
-  repeating-linear-gradient(0deg,transparent,transparent 24px,rgba(44,82,130,.04) 24px,rgba(44,82,130,.04) 25px),
-  repeating-linear-gradient(90deg,transparent,transparent 24px,rgba(44,82,130,.04) 24px,rgba(44,82,130,.04) 25px);
-  border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.9rem;border:1px solid rgba(0,0,0,.06)}
+/* ===== CONTACT ===== */
+.contact{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.contact-info h3{font-family:'Lora',serif;color:var(--primary-dark);font-size:1.3rem;margin-bottom:24px;font-weight:500}
+.contact-detail{display:flex;gap:14px;margin-bottom:24px;align-items:flex-start}
+.contact-icon{width:44px;height:44px;border-radius:12px;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:bold;flex-shrink:0;font-size:.9rem;transition:all .3s}
+.contact-detail:hover .contact-icon{background:var(--gold);color:white}
+.contact-text h4{color:var(--text);font-size:.88rem;margin-bottom:3px;font-weight:600}
+.contact-text p{color:var(--text-muted);font-size:.85rem;line-height:1.6}
+.map-placeholder{width:100%;height:100%;min-height:320px;background:
+  linear-gradient(135deg,var(--light),#e8e4de),
+  repeating-linear-gradient(0deg,transparent,transparent 24px,rgba(30,58,95,.03) 24px,rgba(30,58,95,.03) 25px),
+  repeating-linear-gradient(90deg,transparent,transparent 24px,rgba(30,58,95,.03) 24px,rgba(30,58,95,.03) 25px);
+  border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--text-light);font-size:.85rem;border:1px solid rgba(0,0,0,.04);letter-spacing:2px;text-transform:uppercase;font-weight:400}
 
-/* CTA */
-.cta{padding:100px 0;text-align:center;background:var(--primary-dark);position:relative;overflow:hidden}
-.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(66,153,225,.15) 0%,transparent 60%)}
-.cta h2{font-size:clamp(1.8rem,4vw,2.6rem);color:white;font-weight:300;margin-bottom:12px;position:relative}
-.cta p{color:rgba(255,255,255,.7);font-size:1.05rem;margin-bottom:36px;position:relative}
+/* ===== CTA ===== */
+.cta{padding:110px 0;text-align:center;background:var(--primary-dark);position:relative;overflow:hidden}
+.cta::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(ellipse at center,rgba(45,90,142,.2) 0%,transparent 50%),
+  radial-gradient(ellipse at 20% 80%,rgba(193,154,62,.06) 0%,transparent 40%)}
+.cta .section-label{color:var(--gold)}
+.cta h2{font-family:'Lora',serif;font-size:clamp(2rem,4vw,3rem);color:white;font-weight:400;margin-bottom:16px;position:relative}
+.cta p{color:rgba(255,255,255,.55);font-size:1.02rem;margin-bottom:40px;position:relative;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7}
 .cta .btn{position:relative}
 
-/* Footer */
-footer{background:#0f1b2d;padding:40px 0;text-align:center}
-footer .logo-text{color:white;font-size:1rem}
-footer .logo-text span{color:rgba(255,255,255,.5)}
-footer p{color:rgba(255,255,255,.4);font-size:.8rem;margin-top:12px}
-footer .footer-links{display:flex;gap:24px;justify-content:center;margin:16px 0}
-footer .footer-links a{color:rgba(255,255,255,.5);text-decoration:none;font-size:.8rem;transition:color .3s}
-footer .footer-links a:hover{color:var(--gold)}
+/* ===== FOOTER ===== */
+footer{background:#0b1a2e;padding:56px 0 36px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:36px}
+.footer-col h4{font-family:'Lora',serif;color:white;font-size:.9rem;margin-bottom:18px;font-weight:500}
+.footer-col p{color:rgba(255,255,255,.4);font-size:.82rem;line-height:1.8}
+.footer-col a{display:block;color:rgba(255,255,255,.45);text-decoration:none;font-size:.82rem;margin-bottom:10px;transition:all .3s}
+.footer-col a:hover{color:var(--gold);padding-left:4px}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.7rem;transition:all .3s;text-decoration:none;font-weight:500;padding:0!important;margin:0!important}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold);background:rgba(193,154,62,.08)}
+.footer-bottom{padding-top:24px;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:rgba(255,255,255,.25);font-size:.72rem}
 
+/* ===== MOBILE ===== */
+@media(max-width:968px){
+  .ministries-grid,.testimonials-grid,.staff-grid{grid-template-columns:1fr 1fr}
+  .times-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
 @media(max-width:768px){
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:white;flex-direction:column;padding:20px;gap:16px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.1)}
-  .nav-links.open{display:flex}
-  .hamburger{display:flex}
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,.98);backdrop-filter:blur(20px);flex-direction:column;justify-content:center;align-items:center;gap:24px;z-index:-1}
+  .nav-links.open{display:flex;z-index:999}
+  .nav-links a{font-size:1rem}
+  .hamburger{display:flex;z-index:1000}
   .contact-grid{grid-template-columns:1fr}
-  .hero-times{flex-direction:column;gap:16px}
-  section{padding:60px 0}
+  .hero-times{flex-direction:column;gap:12px;align-items:center}
+  .ministries-grid,.testimonials-grid{grid-template-columns:1fr}
+  .staff-grid{grid-template-columns:1fr}
+  section{padding:72px 0}
 }
 @media(max-width:480px){
   .hero-btns{flex-direction:column;align-items:center}
-  .btn{width:100%;max-width:280px;text-align:center}
+  .btn{width:100%;max-width:300px;justify-content:center;text-align:center}
   .event-item{flex-direction:column;text-align:center}
+  .times-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -190,16 +259,18 @@ footer .footer-links a:hover{color:var(--gold)}
 
 <section class="hero" id="home">
   <div class="hero-pattern"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
   <div class="hero-content">
     <p class="hero-welcome">Welcome Home</p>
     <h1>A Place to <strong>Belong</strong>,<br>A Place to <strong>Believe</strong></h1>
-    <p class="hero-desc">We're a community of imperfect people finding hope, healing, and purpose together. Come as you are — you're already family.</p>
+    <p class="hero-desc">We are a community of imperfect people finding hope, healing, and purpose together. Come as you are &mdash; you are already family.</p>
     <div class="hero-times">
-      <div class="hero-time"><div class="label">Sunday Worship</div><div class="time">9:00 AM & 11:00 AM</div></div>
+      <div class="hero-time"><div class="label">Sunday Worship</div><div class="time">9:00 AM &amp; 11:00 AM</div></div>
       <div class="hero-time"><div class="label">Wednesday Bible Study</div><div class="time">6:30 PM</div></div>
     </div>
     <div class="hero-btns">
-      <a href="#visit" class="btn btn-primary">Plan Your Visit</a>
+      <a href="#visit" class="btn btn-gold">Plan Your Visit</a>
       <a href="#about" class="btn btn-outline-light">Learn More</a>
     </div>
   </div>
@@ -209,25 +280,25 @@ footer .footer-links a:hover{color:var(--gold)}
   <div class="container">
     <div class="times-grid reveal">
       <div class="time-card">
-        <div class="time-card-icon">&#9775;</div>
+        <div class="time-card-icon">&#10016;</div>
         <h4>Sunday Worship</h4>
-        <p class="time-highlight">9:00 AM & 11:00 AM</p>
-        <p>Traditional & contemporary services</p>
+        <p class="time-highlight">9:00 AM &amp; 11:00 AM</p>
+        <p>Traditional &amp; contemporary services</p>
       </div>
       <div class="time-card">
         <div class="time-card-icon">&#9733;</div>
         <h4>Kids Ministry</h4>
-        <p class="time-highlight">During all services</p>
+        <p class="time-highlight">During All Services</p>
         <p>Nursery through 5th grade</p>
       </div>
       <div class="time-card">
         <div class="time-card-icon">&#9829;</div>
         <h4>Youth Group</h4>
         <p class="time-highlight">Wednesdays 6:30 PM</p>
-        <p>Middle & high school students</p>
+        <p>Middle &amp; high school students</p>
       </div>
       <div class="time-card">
-        <div class="time-card-icon">&#10016;</div>
+        <div class="time-card-icon">&#9998;</div>
         <h4>Bible Study</h4>
         <p class="time-highlight">Wednesdays 6:30 PM</p>
         <p>Deep dive into Scripture together</p>
@@ -238,14 +309,15 @@ footer .footer-links a:hover{color:var(--gold)}
 
 <section class="about" id="about">
   <div class="container">
+    <p class="section-label reveal">Who We Are</p>
     <h2 class="section-title reveal">Our Mission</h2>
     <div class="gold-line"></div>
     <div class="about-content reveal">
       <p>Grace Community Church exists to glorify God by making disciples who love deeply, serve faithfully, and share the hope of Jesus Christ with our neighbors and the nations.</p>
-      <p>Founded in 1997, we've grown from a small group of 30 families into a vibrant community of over 800 members. But no matter how much we grow, our heart remains the same: helping every person experience the life-changing love of God.</p>
-      <p>Whether you've been walking with Christ for decades or you're exploring faith for the first time, there is a place for you here. You don't need to have it all figured out — none of us do.</p>
+      <p>Founded in 1997, we have grown from a small group of 30 families into a vibrant community of over 800 members. But no matter how much we grow, our heart remains the same: helping every person experience the life-changing love of God.</p>
+      <p>Whether you have been walking with Christ for decades or you are exploring faith for the first time, there is a place for you here. You do not need to have it all figured out &mdash; none of us do.</p>
       <div class="about-verse">
-        <p>"For where two or three gather in my name, there am I with them."</p>
+        <p>&ldquo;For where two or three gather in my name, there am I with them.&rdquo;</p>
         <cite>Matthew 18:20</cite>
       </div>
     </div>
@@ -254,39 +326,78 @@ footer .footer-links a:hover{color:var(--gold)}
 
 <section class="ministries" id="ministries">
   <div class="container">
-    <h2 class="section-title reveal">Get Involved</h2>
+    <p class="section-label reveal">Get Involved</p>
+    <h2 class="section-title reveal">Find Your Place</h2>
     <div class="gold-line"></div>
-    <p class="section-subtitle reveal">Find your place in our community through one of our many ministries and groups.</p>
-    <div class="ministries-grid reveal">
-      <div class="ministry-card">
+    <p class="section-subtitle reveal">Discover where God is calling you to serve, connect, and grow within our community.</p>
+    <div class="ministries-grid">
+      <div class="ministry-card reveal reveal-delay-1">
         <div class="ministry-icon">W</div>
         <h4>Worship Team</h4>
-        <p>Use your musical gifts to lead our congregation in praise. We welcome vocalists, instrumentalists, and sound techs.</p>
+        <p>Use your musical gifts to lead our congregation in praise. We welcome vocalists, instrumentalists, and sound techs of all experience levels.</p>
       </div>
-      <div class="ministry-card">
+      <div class="ministry-card reveal reveal-delay-2">
         <div class="ministry-icon">K</div>
         <h4>Kids Ministry</h4>
-        <p>Creating a fun, safe, and Christ-centered environment where children can learn about God's love through age-appropriate lessons.</p>
+        <p>Creating a fun, safe, and Christ-centered environment where children learn about God's love through age-appropriate lessons and activities.</p>
       </div>
-      <div class="ministry-card">
+      <div class="ministry-card reveal reveal-delay-3">
         <div class="ministry-icon">S</div>
         <h4>Small Groups</h4>
-        <p>Connect with others in weekly home groups for Bible study, prayer, and authentic community. Groups for every season of life.</p>
+        <p>Connect with others in weekly home groups for Bible study, prayer, and authentic community. Groups available for every season of life.</p>
       </div>
-      <div class="ministry-card">
+      <div class="ministry-card reveal reveal-delay-1">
         <div class="ministry-icon">O</div>
-        <h4>Outreach & Missions</h4>
+        <h4>Outreach &amp; Missions</h4>
         <p>Serving our local community through food drives, homeless ministry, and supporting missionaries across the globe.</p>
       </div>
-      <div class="ministry-card">
+      <div class="ministry-card reveal reveal-delay-2">
         <div class="ministry-icon">Y</div>
         <h4>Youth Ministry</h4>
         <p>A vibrant community for teens to grow in faith, build lasting friendships, and discover their God-given purpose.</p>
       </div>
-      <div class="ministry-card">
+      <div class="ministry-card reveal reveal-delay-3">
         <div class="ministry-icon">C</div>
-        <h4>Care & Prayer</h4>
+        <h4>Care &amp; Prayer</h4>
         <p>Our prayer team and care ministry provides support, hospital visits, and prayer for anyone going through difficult seasons.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="container">
+    <p class="section-label reveal">Community Voices</p>
+    <h2 class="section-title reveal">What People Are Saying</h2>
+    <div class="gold-line"></div>
+    <p class="section-subtitle reveal">Hear from members of our church family about their experience at Grace Community.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text">Walking through the doors of Grace Community changed our family's life. The warmth, the genuine care for each other, and the biblical teaching have given us a real spiritual home.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MR</div>
+          <div><h4>The Martinez Family</h4><span>Members since 2019</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text">I was nervous visiting a new church as a single mom. But from the very first Sunday, people went out of their way to make me and my kids feel welcome. We found our people here.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AJ</div>
+          <div><h4>Amanda J.</h4><span>Member since 2021</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="quote-mark">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text">The small groups are where real growth happens. I have been part of a men's group for two years now and the accountability and brotherhood have transformed my walk with Christ.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">TW</div>
+          <div><h4>Tom W.</h4><span>Member since 2020</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -294,40 +405,41 @@ footer .footer-links a:hover{color:var(--gold)}
 
 <section class="events" id="events">
   <div class="container">
+    <p class="section-label reveal">What's Happening</p>
     <h2 class="section-title reveal">Upcoming Events</h2>
     <div class="gold-line"></div>
-    <p class="section-subtitle reveal">There's always something happening at Grace Community. Come join us!</p>
-    <div class="events-list reveal">
-      <div class="event-item">
+    <p class="section-subtitle reveal">There is always something happening at Grace Community. Come join us!</p>
+    <div class="events-list">
+      <div class="event-item reveal">
         <div class="event-date"><span class="month">Mar</span><span class="day">10</span></div>
         <div class="event-info">
           <h4>New Members Lunch</h4>
           <p>Join us after the 11 AM service for a free lunch and learn about what makes Grace Community special. Meet our pastors and staff.</p>
-          <span class="event-time">12:30 PM - 2:00 PM | Fellowship Hall</span>
+          <span class="event-time">12:30 PM &ndash; 2:00 PM &bull; Fellowship Hall</span>
         </div>
       </div>
-      <div class="event-item">
+      <div class="event-item reveal reveal-delay-1">
         <div class="event-date"><span class="month">Mar</span><span class="day">15</span></div>
         <div class="event-info">
           <h4>Community Serve Day</h4>
-          <p>We're partnering with local organizations to serve our neighbors. Projects include park cleanup, food bank sorting, and home repairs.</p>
-          <span class="event-time">8:00 AM - 1:00 PM | Meet at Church</span>
+          <p>We are partnering with local organizations to serve our neighbors. Projects include park cleanup, food bank sorting, and home repairs.</p>
+          <span class="event-time">8:00 AM &ndash; 1:00 PM &bull; Meet at Church</span>
         </div>
       </div>
-      <div class="event-item">
+      <div class="event-item reveal reveal-delay-2">
         <div class="event-date"><span class="month">Mar</span><span class="day">22</span></div>
         <div class="event-info">
           <h4>Family Movie Night</h4>
-          <p>Bring the whole family for a free outdoor movie night! Popcorn, snacks, and hot chocolate provided. Bring blankets and lawn chairs.</p>
-          <span class="event-time">6:30 PM | South Lawn</span>
+          <p>Bring the whole family for a free outdoor movie night. Popcorn, snacks, and hot chocolate provided. Bring blankets and lawn chairs.</p>
+          <span class="event-time">6:30 PM &bull; South Lawn</span>
         </div>
       </div>
-      <div class="event-item">
+      <div class="event-item reveal reveal-delay-3">
         <div class="event-date"><span class="month">Apr</span><span class="day">5</span></div>
         <div class="event-info">
           <h4>Women's Spring Retreat</h4>
-          <p>A weekend of renewal, worship, and deep connection. This year's theme: "Rooted & Grounded in Love." Registration now open.</p>
-          <span class="event-time">Friday 6 PM - Sunday 12 PM | Camp Aldrich</span>
+          <p>A weekend of renewal, worship, and deep connection. This year's theme: &ldquo;Rooted &amp; Grounded in Love.&rdquo; Registration now open.</p>
+          <span class="event-time">Friday 6 PM &ndash; Sunday 12 PM &bull; Camp Aldrich</span>
         </div>
       </div>
     </div>
@@ -336,26 +448,27 @@ footer .footer-links a:hover{color:var(--gold)}
 
 <section class="staff">
   <div class="container">
+    <p class="section-label reveal">Leadership</p>
     <h2 class="section-title reveal">Our Pastors</h2>
     <div class="gold-line"></div>
-    <p class="section-subtitle reveal">Meet the team that serves and shepherds our community.</p>
-    <div class="staff-grid reveal">
-      <div class="staff-card">
+    <p class="section-subtitle reveal">Meet the team that serves and shepherds our community with love and dedication.</p>
+    <div class="staff-grid">
+      <div class="staff-card reveal reveal-delay-1">
         <div class="staff-avatar">DR</div>
         <h4>Pastor David Richardson</h4>
         <div class="staff-role">Lead Pastor</div>
         <p>Leading Grace Community since 2008, Pastor David is passionate about biblical preaching and helping people discover their calling.</p>
       </div>
-      <div class="staff-card">
+      <div class="staff-card reveal reveal-delay-2">
         <div class="staff-avatar">SM</div>
         <h4>Sarah Mitchell</h4>
         <div class="staff-role">Worship Director</div>
-        <p>Sarah leads our worship team with joy and excellence, creating meaningful worship experiences every Sunday.</p>
+        <p>Sarah leads our worship team with joy and excellence, creating meaningful worship experiences every Sunday morning.</p>
       </div>
-      <div class="staff-card">
+      <div class="staff-card reveal reveal-delay-3">
         <div class="staff-avatar">JT</div>
         <h4>Pastor James Torres</h4>
-        <div class="staff-role">Youth & Family Pastor</div>
+        <div class="staff-role">Youth &amp; Family Pastor</div>
         <p>Pastor James has a heart for the next generation and works tirelessly to build a thriving youth and family ministry.</p>
       </div>
     </div>
@@ -364,9 +477,10 @@ footer .footer-links a:hover{color:var(--gold)}
 
 <section class="contact" id="contact">
   <div class="container">
+    <p class="section-label reveal">Connect With Us</p>
     <h2 class="section-title reveal">Find Us</h2>
     <div class="gold-line"></div>
-    <p class="section-subtitle reveal">We'd love to connect with you. Stop by, call, or send us a message anytime.</p>
+    <p class="section-subtitle reveal">We would love to hear from you. Stop by, call, or send us a message anytime.</p>
     <div class="contact-grid reveal">
       <div class="contact-info">
         <h3>Get in Touch</h3>
@@ -395,7 +509,7 @@ footer .footer-links a:hover{color:var(--gold)}
           <div class="contact-icon">&#9200;</div>
           <div class="contact-text">
             <h4>Office Hours</h4>
-            <p>Monday - Friday: 9:00 AM - 4:00 PM</p>
+            <p>Monday &ndash; Friday: 9:00 AM &ndash; 4:00 PM</p>
           </div>
         </div>
       </div>
@@ -406,38 +520,90 @@ footer .footer-links a:hover{color:var(--gold)}
 
 <section class="cta" id="visit">
   <div class="container reveal">
-    <h2>You're Invited This Sunday</h2>
-    <p>Come experience the warmth of Grace Community Church. No matter where you are in life, there's a seat with your name on it.</p>
-    <a href="#contact" class="btn btn-primary">Plan Your Visit</a>
+    <p class="section-label">Join Us</p>
+    <h2>You Are Invited This Sunday</h2>
+    <div class="gold-line"></div>
+    <p>Come experience the warmth of Grace Community Church. No matter where you are in life, there is a seat with your name on it.</p>
+    <a href="#contact" class="btn btn-gold" style="padding:16px 44px">Plan Your Visit</a>
   </div>
 </section>
 
 <footer>
   <div class="container">
-    <div class="logo-text" style="display:inline-block">Grace Community Church</div>
-    <div class="footer-links">
-      <a href="#about">About</a>
-      <a href="#ministries">Ministries</a>
-      <a href="#events">Events</a>
-      <a href="#contact">Contact</a>
-      <a href="#">Give Online</a>
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>Grace Community Church</h4>
+        <p>A welcoming church community in Kansas City, MO. We exist to glorify God by making disciples who love deeply, serve faithfully, and share the hope of Jesus Christ.</p>
+        <div class="footer-social">
+          <a href="#">FB</a>
+          <a href="#">IG</a>
+          <a href="#">YT</a>
+          <a href="#">TW</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#about">About Us</a>
+        <a href="#ministries">Ministries</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Sermons</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get Involved</h4>
+        <a href="#">Small Groups</a>
+        <a href="#">Volunteer</a>
+        <a href="#">Give Online</a>
+        <a href="#">Prayer Requests</a>
+        <a href="#">Baptism</a>
+      </div>
+      <div class="footer-col">
+        <h4>Service Times</h4>
+        <p>Sunday Worship<br>9:00 AM &amp; 11:00 AM<br><br>Wednesday Bible Study<br>6:30 PM<br><br>1250 Oak Valley Drive<br>Kansas City, MO 64110</p>
+      </div>
     </div>
-    <p>&copy; 2024 Grace Community Church. All rights reserved.</p>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Grace Community Church. All rights reserved.</p>
+      <p>1250 Oak Valley Drive, Kansas City, MO 64110</p>
+    </div>
   </div>
 </footer>
 
 <script>
-const nav=document.getElementById('navbar');
-window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
-const hamburger=document.getElementById('hamburger');
-const navLinks=document.getElementById('navLinks');
-hamburger.addEventListener('click',()=>{navLinks.classList.toggle('open')});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
-const reveals=document.querySelectorAll('.reveal');
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
-},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-reveals.forEach(el=>observer.observe(el));
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  hamburger.classList.toggle('active');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  hamburger.classList.remove('active');
+}));
+
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Parallax on hero glows
+window.addEventListener('scroll', () => {
+  const s = window.scrollY;
+  document.querySelectorAll('.hero-glow').forEach((g, i) => {
+    g.style.transform = `translate(${i === 0 ? '' : '-'}${s * 0.015}px, ${s * 0.04}px)`;
+  });
+});
 </script>
 </body>
 </html>

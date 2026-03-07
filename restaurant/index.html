@@ -4,160 +4,229 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Golden Fork | Fine Dining & Craft Cocktails</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --gold:#d4a843;--gold-light:#e8c96a;--dark:#1a1a1a;--darker:#111;--warm:#2a1f14;
-  --cream:#f5f0e8;--text:#e8e0d0;--text-muted:#a89880;--accent:#c0392b;
+  --gold:#c9a84c;--gold-light:#dfc06a;--gold-dim:rgba(201,168,76,.15);
+  --dark:#0e0e0e;--darker:#090909;--warm:#1a150e;--warm-light:#241d13;
+  --cream:#f5f0e6;--text:#e0d8c8;--text-muted:#9a8e7a;--accent:#a03020;
+  --radius:8px;
 }
 html{scroll-behavior:smooth;font-size:16px}
-body{font-family:'Georgia','Times New Roman',serif;background:var(--darker);color:var(--text);overflow-x:hidden}
+body{font-family:'Inter',sans-serif;background:var(--darker);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 
-/* Utility */
-.container{max-width:1100px;margin:0 auto;padding:0 24px}
-.section-title{font-size:clamp(1.8rem,4vw,2.6rem);color:var(--gold);text-align:center;margin-bottom:12px;letter-spacing:2px;text-transform:uppercase}
-.section-subtitle{text-align:center;color:var(--text-muted);font-style:italic;margin-bottom:48px;font-size:1.05rem}
-.divider{width:80px;height:2px;background:var(--gold);margin:16px auto 0;opacity:.6}
-section{padding:80px 0}
+.container{max-width:1140px;margin:0 auto;padding:0 28px}
+.section-label{font-family:'Inter',sans-serif;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:12px;font-weight:500}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);color:var(--cream);text-align:center;margin-bottom:16px;font-weight:400;line-height:1.15}
+.section-subtitle{text-align:center;color:var(--text-muted);font-size:.95rem;margin-bottom:56px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7}
+.gold-sep{display:flex;align-items:center;justify-content:center;gap:16px;margin:20px auto 24px}
+.gold-sep::before,.gold-sep::after{content:'';width:40px;height:1px;background:var(--gold);opacity:.4}
+.gold-sep span{color:var(--gold);font-size:.7rem;opacity:.6}
+section{padding:100px 0}
 
-/* Nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:all .4s}
-nav.scrolled{background:rgba(17,17,17,.95);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.5);padding:12px 0}
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:20px 0;transition:all .5s cubic-bezier(.4,0,.2,1)}
+nav.scrolled{background:rgba(9,9,9,.92);backdrop-filter:blur(20px) saturate(1.5);padding:14px 0;box-shadow:0 1px 40px rgba(0,0,0,.5)}
 nav .container{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:1.5rem;color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-weight:bold;text-decoration:none}
-.logo span{color:var(--text);font-weight:normal;font-size:.9rem;display:block;letter-spacing:5px;text-align:center}
-.nav-links{display:flex;gap:28px;list-style:none}
-.nav-links a{color:var(--text);text-decoration:none;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s;position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
-.nav-links a:hover{color:var(--gold)}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--gold);letter-spacing:2px;text-decoration:none;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.logo small{font-family:'Inter',sans-serif;font-size:.55rem;letter-spacing:6px;text-transform:uppercase;color:var(--text-muted);font-weight:400;margin-top:2px}
+.nav-links{display:flex;gap:32px;list-style:none;align-items:center}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:var(--gold);transition:width .4s cubic-bezier(.4,0,.2,1)}
+.nav-links a:hover{color:var(--cream)}
 .nav-links a:hover::after{width:100%}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
-.hamburger span{width:24px;height:2px;background:var(--gold);transition:all .3s}
+.nav-reserve{background:var(--gold)!important;color:var(--dark)!important;padding:10px 28px!important;letter-spacing:2px!important;transition:all .4s!important;border:none}
+.nav-reserve::after{display:none!important}
+.nav-reserve:hover{background:var(--gold-light)!important;transform:translateY(-1px);box-shadow:0 4px 20px rgba(201,168,76,.3)}
+.hamburger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:1.5px;background:var(--gold);transition:all .3s;transform-origin:center}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 
-/* Hero */
+/* ===== HERO ===== */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:
-  radial-gradient(ellipse at 20% 50%,rgba(212,168,67,.12) 0%,transparent 50%),
-  radial-gradient(ellipse at 80% 30%,rgba(192,57,43,.08) 0%,transparent 40%),
-  radial-gradient(ellipse at 50% 80%,rgba(42,31,20,.9) 0%,transparent 60%),
-  linear-gradient(180deg,rgba(17,17,17,.3) 0%,rgba(42,31,20,.8) 50%,rgba(17,17,17,1) 100%);z-index:1}
-.hero-bg{position:absolute;inset:0;background:
-  repeating-conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(212,168,67,.03) 1deg,transparent 2deg) 0 0/200px 200px,
-  radial-gradient(circle at 30% 40%,rgba(212,168,67,.06) 0%,transparent 30%),
-  radial-gradient(circle at 70% 60%,rgba(192,57,43,.04) 0%,transparent 25%),
-  var(--darker);animation:heroPulse 8s ease-in-out infinite alternate}
-@keyframes heroPulse{0%{opacity:.8}100%{opacity:1}}
-.hero-content{position:relative;z-index:2;padding:0 24px}
-.hero-tagline{font-size:clamp(.8rem,2vw,1rem);letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;opacity:0;animation:fadeUp .8s .3s forwards}
-.hero h1{font-size:clamp(2.8rem,7vw,5rem);color:var(--cream);margin-bottom:16px;line-height:1.1;opacity:0;animation:fadeUp .8s .5s forwards}
-.hero h1 em{color:var(--gold);font-style:normal}
-.hero-desc{font-size:clamp(1rem,2vw,1.2rem);color:var(--text-muted);max-width:500px;margin:0 auto 36px;line-height:1.6;opacity:0;animation:fadeUp .8s .7s forwards}
-.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .9s forwards}
-.btn{display:inline-block;padding:14px 36px;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s;font-family:inherit}
-.btn-primary{background:var(--gold);color:var(--dark);border:2px solid var(--gold)}
-.btn-primary:hover{background:transparent;color:var(--gold)}
-.btn-outline{background:transparent;color:var(--cream);border:2px solid rgba(232,224,208,.3)}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  radial-gradient(ellipse at 25% 40%,rgba(201,168,76,.08) 0%,transparent 50%),
+  radial-gradient(ellipse at 75% 60%,rgba(160,48,32,.06) 0%,transparent 40%),
+  linear-gradient(180deg,rgba(9,9,9,.2) 0%,rgba(26,21,14,.7) 50%,var(--darker) 100%);z-index:2}
+.hero-bg{position:absolute;inset:0;z-index:1}
+.hero-bg .grain{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+.hero-bg .glow{position:absolute;width:800px;height:800px;border-radius:50%;filter:blur(120px);opacity:.12;animation:heroGlow 12s ease-in-out infinite alternate}
+.hero-bg .glow-1{background:var(--gold);top:-200px;left:-100px}
+.hero-bg .glow-2{background:var(--accent);bottom:-200px;right:-100px;animation-delay:4s}
+@keyframes heroGlow{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,20px) scale(1.1)}}
+.hero-content{position:relative;z-index:3;max-width:700px;padding:0 24px}
+.hero-tagline{font-size:.7rem;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;font-weight:500;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,5.5rem);color:var(--cream);margin-bottom:24px;line-height:1.05;font-weight:400;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero h1 em{font-style:italic;color:var(--gold);display:inline-block}
+.hero-desc{font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--text-muted);max-width:480px;margin:0 auto 40px;line-height:1.8;font-weight:300;opacity:0;animation:fadeUp .8s .8s forwards}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;opacity:0;animation:fadeUp .8s 1s forwards}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:16px 40px;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .4s cubic-bezier(.4,0,.2,1);font-family:'Inter',sans-serif;font-weight:500}
+.btn-gold{background:var(--gold);color:var(--dark)}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,.25)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(201,168,76,.25)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.05)}
+.hero-scroll{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:3;opacity:0;animation:fadeUp .8s 1.4s forwards}
+.hero-scroll span{display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);margin:0 auto;animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.3)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
 
-/* Scroll animations */
-.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.23,1,.32,1)}
+/* ===== SCROLL ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(32px);transition:all .8s cubic-bezier(.23,1,.32,1)}
 .reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+.reveal-delay-4{transition-delay:.4s}
 
-/* Features strip */
-.features{background:var(--warm);padding:40px 0;border-top:1px solid rgba(212,168,67,.15);border-bottom:1px solid rgba(212,168,67,.15)}
-.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;text-align:center}
-.feature-item{padding:16px}
-.feature-icon{font-size:1.6rem;color:var(--gold);margin-bottom:8px;display:block;font-style:normal}
-.feature-item h4{color:var(--cream);font-size:.85rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
-.feature-item p{color:var(--text-muted);font-size:.85rem}
+/* ===== FEATURES STRIP ===== */
+.features{background:var(--warm);padding:48px 0;border-top:1px solid rgba(201,168,76,.08);border-bottom:1px solid rgba(201,168,76,.08);position:relative}
+.features::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(201,168,76,.03),transparent)}
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center}
+.feature-item{padding:20px 16px;position:relative}
+.feature-item:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;height:60%;width:1px;background:rgba(201,168,76,.1)}
+.feature-icon{font-size:1.3rem;color:var(--gold);margin-bottom:10px;display:block}
+.feature-item h4{font-family:'Playfair Display',serif;color:var(--cream);font-size:.9rem;margin-bottom:4px;font-weight:400}
+.feature-item p{color:var(--text-muted);font-size:.78rem;font-weight:300}
 
-/* Menu */
-.menu-section{background:var(--darker)}
-.menu-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:48px;flex-wrap:wrap}
-.menu-tab{padding:10px 24px;background:transparent;border:1px solid rgba(212,168,67,.25);color:var(--text-muted);cursor:pointer;font-family:inherit;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:all .3s}
+/* ===== MENU ===== */
+.menu-section{background:var(--darker);position:relative}
+.menu-section::before{content:'';position:absolute;top:0;left:0;right:0;height:200px;background:linear-gradient(to bottom,var(--warm),transparent);pointer-events:none}
+.menu-tabs{display:flex;justify-content:center;gap:4px;margin-bottom:56px;flex-wrap:wrap}
+.menu-tab{padding:12px 28px;background:transparent;border:1px solid rgba(201,168,76,.15);color:var(--text-muted);cursor:pointer;font-family:'Inter',sans-serif;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;transition:all .4s;font-weight:500}
 .menu-tab.active,.menu-tab:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.menu-grid{max-width:700px;margin:0 auto}
 .menu-category{display:none}
-.menu-category.active{display:block}
-.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(212,168,67,.08)}
+.menu-category.active{display:block;animation:menuFade .4s}
+@keyframes menuFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(201,168,76,.06);transition:padding .3s}
+.menu-item:hover{padding-left:8px}
 .menu-item:last-child{border-bottom:none}
-.menu-item-info h4{color:var(--cream);font-size:1rem;margin-bottom:4px}
-.menu-item-info p{color:var(--text-muted);font-size:.85rem;font-style:italic}
-.menu-price{color:var(--gold);font-size:1.1rem;white-space:nowrap;margin-left:16px;font-weight:bold}
+.menu-item-info h4{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.05rem;margin-bottom:5px;font-weight:400}
+.menu-item-info p{color:var(--text-muted);font-size:.82rem;font-weight:300;line-height:1.5}
+.menu-price{color:var(--gold);font-size:1rem;white-space:nowrap;margin-left:20px;font-weight:500;font-family:'Playfair Display',serif}
 
-/* About */
-.about-section{background:linear-gradient(180deg,var(--darker) 0%,var(--warm) 100%)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.about-image{aspect-ratio:4/3;background:
-  radial-gradient(ellipse at 40% 40%,rgba(212,168,67,.15) 0%,transparent 60%),
-  linear-gradient(135deg,var(--warm) 0%,var(--dark) 100%);
-  border:1px solid rgba(212,168,67,.15);display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--gold);opacity:.3}
-.about-text h3{color:var(--gold);font-size:1.6rem;margin-bottom:16px}
-.about-text p{color:var(--text-muted);line-height:1.8;margin-bottom:16px;font-size:.95rem}
-.about-text .signature{color:var(--gold);font-style:italic;font-size:1.1rem;margin-top:24px}
+/* ===== ABOUT ===== */
+.about-section{background:var(--warm);position:relative;overflow:hidden}
+.about-section::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,.04),transparent 70%)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-image{aspect-ratio:3/4;position:relative;overflow:hidden}
+.about-image-inner{position:absolute;inset:0;background:
+  linear-gradient(135deg,var(--warm-light) 0%,rgba(201,168,76,.08) 50%,var(--dark) 100%);
+  border:1px solid rgba(201,168,76,.1)}
+.about-image-inner::before{content:'';position:absolute;inset:20px;border:1px solid rgba(201,168,76,.12)}
+.about-image-inner .icon{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:4rem;color:var(--gold);opacity:.15;font-family:'Playfair Display',serif}
+.about-image-badge{position:absolute;bottom:-20px;right:-20px;background:var(--gold);padding:24px;text-align:center;z-index:2}
+.about-image-badge .number{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--dark);line-height:1}
+.about-image-badge .label{font-size:.6rem;letter-spacing:3px;text-transform:uppercase;color:var(--dark);opacity:.7;margin-top:4px}
+.about-text .sub-label{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;font-weight:500}
+.about-text h3{font-family:'Playfair Display',serif;color:var(--cream);font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:24px;font-weight:400;line-height:1.3}
+.about-text p{color:var(--text-muted);line-height:1.9;margin-bottom:20px;font-size:.92rem;font-weight:300}
+.about-text .signature{font-family:'Playfair Display',serif;color:var(--gold);font-style:italic;font-size:1.1rem;margin-top:32px;padding-top:24px;border-top:1px solid rgba(201,168,76,.1)}
 
-/* Gallery */
+/* ===== TESTIMONIALS ===== */
+.testimonials{background:var(--darker);position:relative}
+.testimonials::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(201,168,76,.03),transparent 60%)}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.testimonial-card{background:rgba(26,21,14,.5);border:1px solid rgba(201,168,76,.08);padding:36px;position:relative;transition:all .4s;overflow:hidden}
+.testimonial-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .4s}
+.testimonial-card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,.15)}
+.testimonial-card:hover::before{opacity:1}
+.testimonial-quote{font-size:2.5rem;color:var(--gold);opacity:.2;font-family:'Playfair Display',serif;line-height:1;margin-bottom:8px}
+.stars{color:var(--gold);font-size:.75rem;letter-spacing:3px;margin-bottom:16px}
+.testimonial-card .text{color:var(--text-muted);font-size:.88rem;line-height:1.8;margin-bottom:24px;font-weight:300;font-style:italic}
+.testimonial-author{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(201,168,76,.06)}
+.author-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:.9rem;color:var(--dark);font-weight:600}
+.author-name{font-size:.85rem;color:var(--cream);font-weight:500}
+.author-detail{font-size:.72rem;color:var(--text-muted);margin-top:2px}
+
+/* ===== GALLERY ===== */
 .gallery-section{background:var(--warm)}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
 .gallery-item{aspect-ratio:1;position:relative;overflow:hidden;cursor:pointer}
-.gallery-item .gallery-bg{position:absolute;inset:0;transition:transform .5s}
+.gallery-item .gallery-bg{position:absolute;inset:0;transition:transform .6s cubic-bezier(.4,0,.2,1),filter .6s}
 .gallery-item:nth-child(1) .gallery-bg{background:linear-gradient(135deg,#8B4513,#D2691E,#CD853F)}
 .gallery-item:nth-child(2) .gallery-bg{background:linear-gradient(135deg,#2E1503,#5C2E0A,#8B4513)}
 .gallery-item:nth-child(3) .gallery-bg{background:linear-gradient(135deg,#C0392B,#E74C3C,#d4a843)}
 .gallery-item:nth-child(4) .gallery-bg{background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460)}
 .gallery-item:nth-child(5) .gallery-bg{background:linear-gradient(135deg,#2d3436,#636e72,#b2bec3)}
 .gallery-item:nth-child(6) .gallery-bg{background:linear-gradient(135deg,#6B3A2A,#A0522D,#DEB887)}
-.gallery-item:hover .gallery-bg{transform:scale(1.08)}
-.gallery-item .gallery-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--cream);font-size:1rem;letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.3);opacity:0;transition:opacity .3s}
-.gallery-item:hover .gallery-label{opacity:1}
+.gallery-item:hover .gallery-bg{transform:scale(1.1);filter:brightness(1.1)}
+.gallery-item .gallery-overlay{position:absolute;inset:0;background:rgba(9,9,9,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .4s}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-overlay .label{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.1rem;margin-bottom:4px}
+.gallery-overlay .sub{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
 
-/* Hours & Location */
-.info-section{background:var(--darker)}
+/* ===== HOURS & LOCATION ===== */
+.info-section{background:var(--darker);position:relative}
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
-.info-card{background:rgba(42,31,20,.4);border:1px solid rgba(212,168,67,.1);padding:36px;text-align:center}
-.info-card h3{color:var(--gold);font-size:1.2rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:24px}
-.hours-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(212,168,67,.06);color:var(--text-muted);font-size:.9rem}
+.info-card{background:rgba(26,21,14,.4);border:1px solid rgba(201,168,76,.08);padding:44px;position:relative;overflow:hidden}
+.info-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.2),transparent)}
+.info-card h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem;letter-spacing:2px;margin-bottom:28px;font-weight:400}
+.hours-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(201,168,76,.04);font-size:.88rem;transition:padding .3s}
+.hours-row:hover{padding-left:6px}
 .hours-row:last-child{border-bottom:none}
-.hours-row span:first-child{color:var(--cream)}
-.map-placeholder{width:100%;aspect-ratio:16/9;background:
-  linear-gradient(135deg,rgba(42,31,20,.6),rgba(26,26,26,.8)),
-  repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(212,168,67,.03) 20px,rgba(212,168,67,.03) 21px),
-  repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(212,168,67,.03) 20px,rgba(212,168,67,.03) 21px);
-  display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.9rem;margin-top:16px;border:1px solid rgba(212,168,67,.08)}
-.address{color:var(--text-muted);line-height:1.8;font-size:.95rem}
-.address strong{color:var(--cream);display:block;margin-bottom:8px}
+.hours-row .day{color:var(--cream);font-weight:400}
+.hours-row .time{color:var(--text-muted);font-weight:300}
+.hours-row .closed{color:var(--accent);font-style:italic;font-weight:300}
+.address{color:var(--text-muted);line-height:2;font-size:.92rem;font-weight:300}
+.address strong{color:var(--cream);display:block;margin-bottom:8px;font-family:'Playfair Display',serif;font-weight:400;font-size:1.1rem}
+.map-placeholder{width:100%;aspect-ratio:16/9;margin-top:20px;background:
+  linear-gradient(135deg,rgba(26,21,14,.8),rgba(14,14,14,.9)),
+  repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(201,168,76,.02) 20px,rgba(201,168,76,.02) 21px),
+  repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(201,168,76,.02) 20px,rgba(201,168,76,.02) 21px);
+  display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.8rem;border:1px solid rgba(201,168,76,.06);letter-spacing:2px;text-transform:uppercase;font-weight:300}
 
-/* Reservation CTA */
-.cta-section{padding:100px 0;text-align:center;background:
-  radial-gradient(ellipse at center,rgba(212,168,67,.08) 0%,transparent 60%),
-  var(--warm)}
-.cta-section h2{font-size:clamp(2rem,5vw,3rem);color:var(--cream);margin-bottom:16px}
-.cta-section p{color:var(--text-muted);font-size:1.1rem;margin-bottom:36px}
-.cta-section .btn{font-size:1rem;padding:18px 48px}
+/* ===== CTA ===== */
+.cta-section{padding:120px 0;text-align:center;position:relative;overflow:hidden;background:var(--warm)}
+.cta-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(201,168,76,.06),transparent 50%)}
+.cta-section .section-title{font-size:clamp(2.2rem,5vw,3.5rem)}
+.cta-section p{color:var(--text-muted);font-size:1.05rem;margin-bottom:44px;font-weight:300;position:relative}
+.cta-section .btn{padding:18px 52px;font-size:.82rem;position:relative}
 
-/* Footer */
-footer{background:var(--darker);border-top:1px solid rgba(212,168,67,.1);padding:40px 0;text-align:center}
-footer .logo{font-size:1.2rem;display:inline-block;margin-bottom:16px}
-footer p{color:var(--text-muted);font-size:.8rem}
-footer .social-links{display:flex;gap:24px;justify-content:center;margin:16px 0}
-footer .social-links a{color:var(--text-muted);text-decoration:none;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
-footer .social-links a:hover{color:var(--gold)}
+/* ===== FOOTER ===== */
+footer{background:var(--darker);border-top:1px solid rgba(201,168,76,.06);padding:60px 0 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:40px;margin-bottom:40px}
+.footer-col h4{font-family:'Playfair Display',serif;color:var(--gold);font-size:.9rem;margin-bottom:20px;font-weight:400}
+.footer-col p{color:var(--text-muted);font-size:.82rem;line-height:1.8;font-weight:300}
+.footer-col a{display:block;color:var(--text-muted);text-decoration:none;font-size:.82rem;margin-bottom:10px;transition:all .3s;font-weight:300}
+.footer-col a:hover{color:var(--gold);padding-left:4px}
+.footer-col .footer-hours{font-size:.8rem;color:var(--text-muted);line-height:1.9;font-weight:300}
+.footer-social{display:flex;gap:16px;margin-top:16px}
+.footer-social a{width:36px;height:36px;border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:.7rem;transition:all .3s;text-decoration:none;font-weight:500;margin:0!important;padding:0!important}
+.footer-social a:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.05)}
+.footer-bottom{padding-top:24px;border-top:1px solid rgba(201,168,76,.06);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:var(--text-muted);font-size:.72rem;font-weight:300;opacity:.6}
 
-/* Mobile */
+/* ===== MOBILE ===== */
+@media(max-width:968px){
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-item:nth-child(2)::after{display:none}
+  .testimonials-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
 @media(max-width:768px){
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(17,17,17,.98);flex-direction:column;padding:24px;gap:20px;text-align:center}
-  .nav-links.open{display:flex}
-  .hamburger{display:flex}
-  .about-grid,.info-grid{grid-template-columns:1fr}
-  .menu-grid{grid-template-columns:1fr}
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(9,9,9,.98);backdrop-filter:blur(20px);flex-direction:column;justify-content:center;align-items:center;gap:28px;z-index:-1}
+  .nav-links.open{display:flex;z-index:999}
+  .nav-links a{font-size:1rem;letter-spacing:3px}
+  .hamburger{display:flex;z-index:1000}
+  .about-grid{grid-template-columns:1fr}
+  .about-image{max-width:400px;margin:0 auto}
+  .info-grid{grid-template-columns:1fr}
   .gallery-grid{grid-template-columns:1fr 1fr}
-  section{padding:60px 0}
+  .features-grid{grid-template-columns:1fr 1fr}
+  section{padding:72px 0}
 }
 @media(max-width:480px){
   .gallery-grid{grid-template-columns:1fr}
   .hero-btns{flex-direction:column;align-items:center}
-  .btn{width:100%;max-width:280px;text-align:center}
+  .btn{width:100%;max-width:300px;justify-content:center;text-align:center}
+  .features-grid{grid-template-columns:1fr}
+  .feature-item::after{display:none!important}
+  .footer-top{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -165,13 +234,14 @@ footer .social-links a:hover{color:var(--gold)}
 
 <nav id="navbar">
   <div class="container">
-    <a href="#" class="logo">The Golden Fork<span>Est. 2018</span></a>
+    <a href="#" class="logo">The Golden Fork<small>Est. 2018</small></a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#menu">Menu</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#about">Story</a></li>
+      <li><a href="#reviews">Reviews</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#info">Visit</a></li>
-      <li><a href="#reserve" class="btn btn-primary" style="padding:8px 20px;font-size:.75rem">Reserve</a></li>
+      <li><a href="#reserve" class="nav-reserve">Reserve</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="Menu">
       <span></span><span></span><span></span>
@@ -180,25 +250,30 @@ footer .social-links a:hover{color:var(--gold)}
 </nav>
 
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
+  <div class="hero-bg">
+    <div class="grain"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
   <div class="hero-content">
-    <p class="hero-tagline">Fine Dining & Craft Cocktails</p>
+    <p class="hero-tagline">Fine Dining &bull; Craft Cocktails</p>
     <h1>Where Every Meal<br>Becomes a <em>Memory</em></h1>
     <p class="hero-desc">Seasonal ingredients, bold flavors, and an atmosphere that turns dinner into an experience worth savoring.</p>
     <div class="hero-btns">
-      <a href="#reserve" class="btn btn-primary">Reserve a Table</a>
-      <a href="#menu" class="btn btn-outline">View Menu</a>
+      <a href="#reserve" class="btn btn-gold">Reserve a Table</a>
+      <a href="#menu" class="btn btn-ghost">Explore the Menu</a>
     </div>
   </div>
+  <div class="hero-scroll"><span></span></div>
 </section>
 
 <div class="features">
   <div class="container">
-    <div class="features-grid">
+    <div class="features-grid reveal">
       <div class="feature-item">
         <span class="feature-icon">&diams;</span>
         <h4>Farm to Table</h4>
-        <p>Locally sourced ingredients</p>
+        <p>Locally sourced seasonal ingredients</p>
       </div>
       <div class="feature-item">
         <span class="feature-icon">&hearts;</span>
@@ -208,12 +283,12 @@ footer .social-links a:hover{color:var(--gold)}
       <div class="feature-item">
         <span class="feature-icon">&starf;</span>
         <h4>Private Dining</h4>
-        <p>Intimate spaces for events</p>
+        <p>Intimate spaces for any occasion</p>
       </div>
       <div class="feature-item">
         <span class="feature-icon">&sung;</span>
-        <h4>Live Music</h4>
-        <p>Jazz every Friday & Saturday</p>
+        <h4>Live Jazz</h4>
+        <p>Every Friday &amp; Saturday evening</p>
       </div>
     </div>
   </div>
@@ -221,17 +296,19 @@ footer .social-links a:hover{color:var(--gold)}
 
 <section class="menu-section" id="menu">
   <div class="container">
+    <p class="section-label reveal">Culinary Experience</p>
     <h2 class="section-title reveal">Our Menu</h2>
-    <p class="section-subtitle reveal">Seasonally inspired, locally sourced</p>
+    <div class="gold-sep reveal"><span>&loz;</span></div>
+    <p class="section-subtitle reveal">Seasonally inspired, locally sourced, prepared with passion</p>
     <div class="menu-tabs reveal">
       <button class="menu-tab active" data-tab="appetizers">Appetizers</button>
       <button class="menu-tab" data-tab="entrees">Entr&eacute;es</button>
       <button class="menu-tab" data-tab="desserts">Desserts</button>
-      <button class="menu-tab" data-tab="drinks">Drinks</button>
+      <button class="menu-tab" data-tab="drinks">Cocktails</button>
     </div>
     <div class="menu-grid">
       <div class="menu-category active" id="appetizers">
-        <div class="menu-item"><div class="menu-item-info"><h4>Burrata & Heirloom Tomato</h4><p>Aged balsamic, basil oil, sea salt crostini</p></div><span class="menu-price">$16</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Burrata &amp; Heirloom Tomato</h4><p>Aged balsamic, basil oil, sea salt crostini</p></div><span class="menu-price">$16</span></div>
         <div class="menu-item"><div class="menu-item-info"><h4>Seared Scallops</h4><p>Cauliflower puree, brown butter, capers</p></div><span class="menu-price">$19</span></div>
         <div class="menu-item"><div class="menu-item-info"><h4>Charcuterie Board</h4><p>Artisan cheeses, cured meats, honeycomb, fig jam</p></div><span class="menu-price">$24</span></div>
         <div class="menu-item"><div class="menu-item-info"><h4>Tuna Tartare</h4><p>Avocado, sesame, wonton crisps, yuzu aioli</p></div><span class="menu-price">$18</span></div>
@@ -257,8 +334,8 @@ footer .social-links a:hover{color:var(--gold)}
         <div class="menu-item"><div class="menu-item-info"><h4>The Golden Hour</h4><p>Bourbon, honey syrup, lemon, gold flake</p></div><span class="menu-price">$16</span></div>
         <div class="menu-item"><div class="menu-item-info"><h4>Lavender Martini</h4><p>Gin, lavender syrup, lemon, egg white foam</p></div><span class="menu-price">$15</span></div>
         <div class="menu-item"><div class="menu-item-info"><h4>Smoky Old Fashioned</h4><p>Mezcal, maple, mole bitters, orange peel</p></div><span class="menu-price">$17</span></div>
-        <div class="menu-item"><div class="menu-item-info"><h4>Seasonal Sangria</h4><p>Rotating fruit, house red, brandy, spice</p></div><span class="menu-price">$13</span></div>
-        <div class="menu-item"><div class="menu-item-info"><h4>Wine by the Glass</h4><p>Rotating selection — ask your server</p></div><span class="menu-price">$14+</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Seasonal Sangria</h4><p>Rotating fruit, house red, brandy, warm spice</p></div><span class="menu-price">$13</span></div>
+        <div class="menu-item"><div class="menu-item-info"><h4>Wine by the Glass</h4><p>Rotating selection &mdash; ask your server</p></div><span class="menu-price">$14+</span></div>
         <div class="menu-item"><div class="menu-item-info"><h4>Espresso Martini</h4><p>Vodka, Kahl&uacute;a, fresh-pulled espresso</p></div><span class="menu-price">$16</span></div>
       </div>
     </div>
@@ -267,14 +344,68 @@ footer .social-links a:hover{color:var(--gold)}
 
 <section class="about-section" id="about">
   <div class="container">
-    <div class="about-grid reveal">
-      <div class="about-image">&loz;</div>
-      <div class="about-text">
-        <h3>A Passion for Fine Cuisine</h3>
+    <div class="about-grid">
+      <div class="about-image reveal">
+        <div class="about-image-inner"><span class="icon">GF</span></div>
+        <div class="about-image-badge">
+          <div class="number">20+</div>
+          <div class="label">Years of Craft</div>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <p class="sub-label">Our Story</p>
+        <h3>A Passion for Fine Cuisine &amp; Genuine Hospitality</h3>
         <p>The Golden Fork was born from a simple belief: that extraordinary food, served in a warm and inviting atmosphere, has the power to bring people together in a way nothing else can.</p>
-        <p>Chef Marcus Rivera brings over 20 years of culinary experience from Michelin-starred kitchens across New York and Paris. Every dish on our menu tells a story — from the locally sourced ingredients to the time-honored techniques that make each plate a work of art.</p>
-        <p>We invite you to slow down, savor each bite, and let us create an evening you won't soon forget.</p>
-        <p class="signature">— Chef Marcus Rivera, Executive Chef & Owner</p>
+        <p>Chef Marcus Rivera brings over 20 years of culinary experience from Michelin-starred kitchens across New York and Paris. Every dish on our menu tells a story &mdash; from the locally sourced ingredients to the time-honored techniques that make each plate a work of art.</p>
+        <p>We invite you to slow down, savor each bite, and let us create an evening you will not soon forget.</p>
+        <p class="signature">&mdash; Chef Marcus Rivera, Executive Chef &amp; Owner</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <p class="section-label reveal">Guest Experiences</p>
+    <h2 class="section-title reveal">What Our Guests Say</h2>
+    <div class="gold-sep reveal"><span>&loz;</span></div>
+    <p class="section-subtitle reveal">We are honored by the kind words of those who have dined with us</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-quote">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text">An unforgettable evening from start to finish. The filet mignon was the best I have ever had, and the service was impeccable. This is fine dining at its absolute finest.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JW</div>
+          <div>
+            <div class="author-name">James &amp; Whitney R.</div>
+            <div class="author-detail">Anniversary Dinner</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-quote">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text">We hosted our rehearsal dinner in the private dining room and everything was perfect. Chef Marcus even created a custom menu for us. Our guests are still talking about it.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">KL</div>
+          <div>
+            <div class="author-name">Katherine L.</div>
+            <div class="author-detail">Private Event</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-3">
+        <div class="testimonial-quote">&ldquo;</div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text">The cocktails alone are worth the visit. The Golden Hour is a masterpiece. But combine that with the ambiance and the food? You have something truly special here.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">DM</div>
+          <div>
+            <div class="author-name">Daniel M.</div>
+            <div class="author-detail">Regular Guest</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -282,34 +413,37 @@ footer .social-links a:hover{color:var(--gold)}
 
 <section class="gallery-section" id="gallery">
   <div class="container">
+    <p class="section-label reveal">Visual Journey</p>
     <h2 class="section-title reveal">The Experience</h2>
+    <div class="gold-sep reveal"><span>&loz;</span></div>
     <p class="section-subtitle reveal">A glimpse into our world</p>
     <div class="gallery-grid reveal">
-      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">The Dining Room</div></div>
-      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Chef's Kitchen</div></div>
-      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Craft Cocktails</div></div>
-      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Private Events</div></div>
-      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Wine Cellar</div></div>
-      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-label">Seasonal Dishes</div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-overlay"><span class="label">The Dining Room</span><span class="sub">Intimate &amp; Elegant</span></div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-overlay"><span class="label">Chef's Kitchen</span><span class="sub">Where Magic Happens</span></div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-overlay"><span class="label">Craft Cocktails</span><span class="sub">Artfully Mixed</span></div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-overlay"><span class="label">Private Events</span><span class="sub">Tailored Experiences</span></div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-overlay"><span class="label">Wine Cellar</span><span class="sub">Curated Collection</span></div></div>
+      <div class="gallery-item"><div class="gallery-bg"></div><div class="gallery-overlay"><span class="label">Seasonal Dishes</span><span class="sub">Fresh &amp; Inspired</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="info-section" id="info">
   <div class="container">
-    <h2 class="section-title reveal">Visit Us</h2>
-    <div class="divider"></div>
+    <p class="section-label reveal">Plan Your Visit</p>
+    <h2 class="section-title reveal">Hours &amp; Location</h2>
+    <div class="gold-sep reveal"><span>&loz;</span></div>
     <p class="section-subtitle reveal">We look forward to welcoming you</p>
-    <div class="info-grid reveal">
-      <div class="info-card">
+    <div class="info-grid">
+      <div class="info-card reveal">
         <h3>Hours</h3>
-        <div class="hours-row"><span>Monday</span><span>Closed</span></div>
-        <div class="hours-row"><span>Tuesday - Thursday</span><span>5:00 PM - 10:00 PM</span></div>
-        <div class="hours-row"><span>Friday - Saturday</span><span>5:00 PM - 11:00 PM</span></div>
-        <div class="hours-row"><span>Sunday</span><span>4:00 PM - 9:00 PM</span></div>
-        <div class="hours-row"><span>Sunday Brunch</span><span>10:00 AM - 2:00 PM</span></div>
+        <div class="hours-row"><span class="day">Monday</span><span class="closed">Closed</span></div>
+        <div class="hours-row"><span class="day">Tuesday &ndash; Thursday</span><span class="time">5:00 PM &ndash; 10:00 PM</span></div>
+        <div class="hours-row"><span class="day">Friday &ndash; Saturday</span><span class="time">5:00 PM &ndash; 11:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time">4:00 PM &ndash; 9:00 PM</span></div>
+        <div class="hours-row"><span class="day">Sunday Brunch</span><span class="time">10:00 AM &ndash; 2:00 PM</span></div>
       </div>
-      <div class="info-card">
+      <div class="info-card reveal reveal-delay-2">
         <h3>Location</h3>
         <div class="address">
           <strong>The Golden Fork</strong>
@@ -326,51 +460,110 @@ footer .social-links a:hover{color:var(--gold)}
 
 <section class="cta-section" id="reserve">
   <div class="container reveal">
-    <h2>Ready for an Unforgettable Evening?</h2>
+    <p class="section-label">An Evening Awaits</p>
+    <h2 class="section-title" style="font-size:clamp(2.2rem,5vw,3.5rem)">Ready for an Unforgettable Evening?</h2>
+    <div class="gold-sep"><span>&loz;</span></div>
     <p>Reserve your table today and let us take care of the rest.</p>
-    <a href="#" class="btn btn-primary">Make a Reservation</a>
+    <a href="#" class="btn btn-gold" style="padding:18px 56px">Make a Reservation</a>
   </div>
 </section>
 
 <footer>
   <div class="container">
-    <a href="#" class="logo">The Golden Fork</a>
-    <div class="social-links">
-      <a href="#">Instagram</a>
-      <a href="#">Facebook</a>
-      <a href="#">Yelp</a>
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>The Golden Fork</h4>
+        <p>Fine dining and craft cocktails in the heart of Westport. Seasonal menus, locally sourced ingredients, and an atmosphere crafted for unforgettable evenings.</p>
+        <div class="footer-social">
+          <a href="#">IG</a>
+          <a href="#">FB</a>
+          <a href="#">YP</a>
+          <a href="#">TW</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <a href="#menu">Menu</a>
+        <a href="#about">Our Story</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#info">Visit Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Dining</h4>
+        <a href="#">Private Events</a>
+        <a href="#">Wine List</a>
+        <a href="#">Gift Cards</a>
+        <a href="#">Catering</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hours</h4>
+        <div class="footer-hours">
+          Mon: Closed<br>
+          Tue&ndash;Thu: 5pm&ndash;10pm<br>
+          Fri&ndash;Sat: 5pm&ndash;11pm<br>
+          Sun: 4pm&ndash;9pm<br>
+          Sun Brunch: 10am&ndash;2pm
+        </div>
+      </div>
     </div>
-    <p>&copy; 2024 The Golden Fork. All rights reserved.</p>
+    <div class="footer-bottom">
+      <p>&copy; 2024 The Golden Fork. All rights reserved.</p>
+      <p>742 Westport Road, Kansas City, MO 64111 &bull; (816) 555-0142</p>
+    </div>
   </div>
 </footer>
 
 <script>
-// Nav scroll
-const nav=document.getElementById('navbar');
-window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+// Nav scroll effect
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
 
-// Hamburger
-const hamburger=document.getElementById('hamburger');
-const navLinks=document.getElementById('navLinks');
-hamburger.addEventListener('click',()=>{navLinks.classList.toggle('open')});
-navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+// Hamburger toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  hamburger.classList.toggle('active');
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  hamburger.classList.remove('active');
+}));
 
 // Menu tabs
-document.querySelectorAll('.menu-tab').forEach(tab=>{
-  tab.addEventListener('click',()=>{
-    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
-    document.querySelectorAll('.menu-category').forEach(c=>c.classList.remove('active'));
+document.querySelectorAll('.menu-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
     tab.classList.add('active');
     document.getElementById(tab.dataset.tab).classList.add('active');
   });
 });
 
-// Scroll reveal
-const reveals=document.querySelectorAll('.reveal');
-const observer=new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
-},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-reveals.forEach(el=>observer.observe(el));
+// Scroll reveal with stagger
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Smooth parallax on hero glows
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const glows = document.querySelectorAll('.glow');
+  glows.forEach((g, i) => {
+    g.style.transform = `translate(${i % 2 === 0 ? '' : '-'}${scrolled * 0.02}px, ${scrolled * 0.05}px)`;
+  });
+});
 </script>
 </body>
 </html>
